@@ -31,7 +31,7 @@ Route::middleware('auth')->group(function () {
     Route::delete('/transactions/{transaction}', [TransactionController::class, 'destroy'])->name('transactions.destroy');
 
     // Wallets / Accounts (managed via quick sheet)
-    Route::get('/accounts', fn () => redirect()->route('dashboard'));
+    Route::redirect('/accounts', '/dashboard');
     Route::post('/accounts', [AccountController::class, 'store'])->name('accounts.store');
     Route::put('/accounts/{account}', [AccountController::class, 'update'])->name('accounts.update');
     Route::delete('/accounts/{account}', [AccountController::class, 'destroy'])->name('accounts.destroy');

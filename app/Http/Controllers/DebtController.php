@@ -39,8 +39,8 @@ class DebtController extends Controller
         if ($request->filled('search')) {
             $term = '%'.$request->string('search')->trim().'%';
             $query->where(function ($q) use ($term): void {
-                $q->where('person_name', 'like', $term)
-                    ->orWhere('notes', 'like', $term);
+                $q->whereLike('person_name', $term)
+                    ->orWhereLike('notes', $term);
             });
         }
 

@@ -13,6 +13,7 @@ use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
+use RuntimeException;
 
 class DatabaseSeeder extends Seeder
 {
@@ -21,13 +22,14 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        $erlan = User::firstOrCreate(
-            ['email' => 'ahmaderlan014@gmail.com'],
-            [
+        $erlan = User::where('email', 'ahmaderlan014@gmail.com')->first();
+        if (! $erlan) {
+            $erlan = User::create([
                 'name' => 'Erlan',
-                'password' => Hash::make('qw12qw12a1'),
-            ]
-        );
+                'email' => 'ahmaderlan014@gmail.com',
+                'password' => Hash::make($this->requireSeedPassword('erlan_password', 'SEED_ERLAN_PASSWORD')),
+            ]);
+        }
 
         Account::firstOrCreate(
             ['user_id' => $erlan->id, 'name' => 'Dompet Tunai'],
@@ -75,13 +77,14 @@ class DatabaseSeeder extends Seeder
             );
         }
 
-        $user = User::firstOrCreate(
-            ['email' => 'vindiputri9@gmail.com'],
-            [
+        $user = User::where('email', 'vindiputri9@gmail.com')->first();
+        if (! $user) {
+            $user = User::create([
                 'name' => 'Indyyy',
-                'password' => Hash::make('vindi2001'),
-            ]
-        );
+                'email' => 'vindiputri9@gmail.com',
+                'password' => Hash::make($this->requireSeedPassword('indy_password', 'SEED_INDY_PASSWORD')),
+            ]);
+        }
 
         // Accounts
         $bca = Account::firstOrCreate(
@@ -458,5 +461,15 @@ class DatabaseSeeder extends Seeder
                 'notes' => 'Pakai Shell Advance AX7',
             ]
         );
+    }
+
+    private function requireSeedPassword(string $configKey, string $envKey): string
+    {
+        $password = config("seeding.{$configKey}");
+        if (! is_string($password) || $password === '') {
+            throw new RuntimeException("Environment variable {$envKey} wajib diisi sebelum menjalankan DatabaseSeeder.");
+        }
+
+        return $password;
     }
 }

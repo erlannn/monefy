@@ -52,12 +52,12 @@ class TransactionController extends Controller
         if ($request->filled('search')) {
             $term = '%'.$request->string('search')->trim().'%';
             $query->where(function ($q) use ($term): void {
-                $q->where('notes', 'like', $term)
+                $q->whereLike('notes', $term)
                     ->orWhereHas('category', function ($cq) use ($term): void {
-                        $cq->where('name', 'like', $term);
+                        $cq->whereLike('name', $term);
                     })
                     ->orWhereHas('account', function ($aq) use ($term): void {
-                        $aq->where('name', 'like', $term);
+                        $aq->whereLike('name', $term);
                     });
             });
         }

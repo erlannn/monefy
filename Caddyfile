@@ -1,0 +1,19 @@
+{
+    admin off
+    auto_https off
+    frankenphp
+}
+
+:{$PORT:80} {
+    root * /app/public
+    encode zstd br gzip
+
+    @blocked {
+        path /.* /composer.* /artisan /package*.json /vite.config.* /tsconfig.json /Dockerfile* /Caddyfile /vercel.json
+    }
+    respond @blocked 404
+
+    php_server {
+        try_files {path} index.php
+    }
+}
