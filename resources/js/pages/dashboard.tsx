@@ -173,15 +173,15 @@ export default function Dashboard({
             {/* Header & Period Switcher */}
             <div className="mb-4 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
                 <div>
-                    <h1 className="text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">
+                    <h1 className="text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl dark:text-slate-100">
                         Keuangan Pribadi
                     </h1>
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs text-slate-500 dark:text-slate-400">
                         Periode: {periodLabel}
                     </p>
                 </div>
 
-                <div className="inline-flex self-start rounded-xl border border-slate-200 bg-white p-1 shadow-xs">
+                <div className="inline-flex self-start rounded-xl border border-slate-200 bg-white p-1 shadow-xs dark:border-dark-border dark:bg-dark-card dark:shadow-none">
                     {periodOptions.map((opt) => (
                         <button
                             key={opt.key}
@@ -190,7 +190,7 @@ export default function Dashboard({
                             className={`rounded-lg px-3 py-1.5 text-xs font-bold transition-all ${
                                 period === opt.key
                                     ? 'bg-brand-600 text-white shadow-xs'
-                                    : 'text-slate-600 hover:text-slate-900'
+                                    : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100'
                             }`}
                         >
                             {opt.label}
@@ -200,7 +200,7 @@ export default function Dashboard({
             </div>
 
             {/* 1. HERO BALANCE CARD (Simple, Singkat, Jelas) */}
-            <div className="relative mb-4 overflow-hidden rounded-3xl bg-brand-600 p-5 text-white shadow-sm sm:p-6">
+            <div className="relative mb-4 overflow-hidden rounded-3xl bg-brand-600 p-5 text-white shadow-sm sm:p-6 dark:border dark:border-brand-500/30 dark:bg-gradient-to-br dark:from-brand-700 dark:to-brand-900">
                 <div className="mb-1 flex items-center justify-between gap-2">
                     <span className="text-xs font-semibold tracking-wider text-white/90 uppercase">
                         Total Saldo Bersih
@@ -231,22 +231,22 @@ export default function Dashboard({
 
                 {/* Masuk & Keluar Pill Grid */}
                 <div className="grid grid-cols-2 gap-2.5">
-                    <div className="rounded-2xl bg-white p-3">
-                        <div className="mb-0.5 flex items-center gap-1.5 text-[11px] font-semibold text-emerald-700">
+                    <div className="rounded-2xl bg-white p-3 dark:border dark:border-white/10 dark:bg-dark-card/90">
+                        <div className="mb-0.5 flex items-center gap-1.5 text-[11px] font-semibold text-emerald-700 dark:text-emerald-400">
                             <ArrowUpRight className="h-3.5 w-3.5" />
                             <span>Masuk</span>
                         </div>
-                        <div className="truncate text-sm font-extrabold text-slate-900 tabular-nums sm:text-base">
+                        <div className="truncate text-sm font-extrabold text-slate-900 tabular-nums sm:text-base dark:text-slate-100">
                             {maskAmount(formatRupiah(metrics.incomeThisMonth))}
                         </div>
                     </div>
 
-                    <div className="rounded-2xl bg-white p-3">
-                        <div className="mb-0.5 flex items-center gap-1.5 text-[11px] font-semibold text-rose-700">
+                    <div className="rounded-2xl bg-white p-3 dark:border dark:border-white/10 dark:bg-dark-card/90">
+                        <div className="mb-0.5 flex items-center gap-1.5 text-[11px] font-semibold text-rose-700 dark:text-rose-400">
                             <ArrowDownRight className="h-3.5 w-3.5" />
                             <span>Keluar</span>
                         </div>
-                        <div className="truncate text-sm font-extrabold text-slate-900 tabular-nums sm:text-base">
+                        <div className="truncate text-sm font-extrabold text-slate-900 tabular-nums sm:text-base dark:text-slate-100">
                             {maskAmount(formatRupiah(metrics.expenseThisMonth))}
                         </div>
                     </div>
@@ -275,7 +275,7 @@ export default function Dashboard({
                             key={acc.id}
                             type="button"
                             onClick={() => setIsWalletModalOpen(true)}
-                            className="flex shrink-0 items-center gap-2.5 rounded-2xl border border-slate-200 bg-white px-3 py-2 shadow-2xs transition-all hover:border-brand-300 active:scale-95"
+                            className="flex shrink-0 items-center gap-2.5 rounded-2xl border border-slate-200 bg-white px-3 py-2 shadow-2xs transition-all hover:border-brand-300 active:scale-95 dark:border-dark-border dark:bg-dark-card dark:shadow-none dark:hover:border-brand-500/50"
                         >
                             <div
                                 className="flex h-7 w-7 shrink-0 items-center justify-center rounded-xl"
@@ -287,10 +287,10 @@ export default function Dashboard({
                                 <IconHelper name={acc.icon} size={14} />
                             </div>
                             <div className="text-left">
-                                <span className="block text-[11px] leading-none font-semibold text-slate-500">
+                                <span className="block text-[11px] leading-none font-semibold text-slate-500 dark:text-slate-400">
                                     {acc.name}
                                 </span>
-                                <span className="mt-0.5 block text-xs font-extrabold text-slate-900 tabular-nums">
+                                <span className="mt-0.5 block text-xs font-extrabold text-slate-900 tabular-nums dark:text-slate-100">
                                     {maskAmount(
                                         formatCompactRupiah(
                                             acc.current_balance,
@@ -303,7 +303,7 @@ export default function Dashboard({
                     <button
                         type="button"
                         onClick={() => setIsWalletModalOpen(true)}
-                        className="flex shrink-0 items-center gap-1.5 rounded-2xl border border-brand-200 bg-brand-50 px-3 py-2.5 text-xs font-bold text-brand-700 transition-all hover:bg-brand-100 active:scale-95"
+                        className="flex shrink-0 items-center gap-1.5 rounded-2xl border border-brand-200 bg-brand-50 px-3 py-2.5 text-xs font-bold text-brand-700 transition-all hover:bg-brand-100 active:scale-95 dark:border-brand-500/35 dark:bg-brand-500/15 dark:text-brand-300 dark:hover:bg-brand-500/25"
                     >
                         <Settings2 className="h-3.5 w-3.5" />
                         <span>Atur Kantong</span>
@@ -312,17 +312,17 @@ export default function Dashboard({
             </div>
 
             {/* 2. TRANSAKSI TERBARU (Masuk & Keluar) */}
-            <GlassCard className="mb-5 bg-white p-4 sm:p-6" hover={false}>
+            <GlassCard className="mb-5 p-4 sm:p-6" hover={false}>
                 <div className="mb-3 flex items-center justify-between gap-2">
                     <div>
-                        <h2 className="flex items-center gap-2 text-sm font-bold text-slate-900 sm:text-base">
-                            <ArrowLeftRight className="h-4 w-4 text-brand-600" />
+                        <h2 className="flex items-center gap-2 text-sm font-bold text-slate-900 sm:text-base dark:text-slate-100">
+                            <ArrowLeftRight className="h-4 w-4 text-brand-600 dark:text-brand-400" />
                             <span>Transaksi Terbaru</span>
                         </h2>
                     </div>
                     <Link
                         href={transactionsIndex.url()}
-                        className="flex items-center gap-0.5 text-xs font-semibold text-brand-600 hover:text-brand-700"
+                        className="flex items-center gap-0.5 text-xs font-semibold text-brand-600 hover:text-brand-700 dark:text-brand-400 dark:hover:text-brand-300"
                     >
                         <span>Semua</span>
                         <ChevronRight className="h-3.5 w-3.5" />
@@ -330,7 +330,7 @@ export default function Dashboard({
                 </div>
 
                 {/* Quick Filter Segmented Tabs */}
-                <div className="mb-3 grid grid-cols-3 gap-1 rounded-xl border border-slate-200 bg-slate-100 p-1">
+                <div className="mb-3 grid grid-cols-3 gap-1 rounded-xl border border-slate-200 bg-slate-100 p-1 dark:border-dark-border dark:bg-dark-elevated">
                     {(
                         [
                             { id: 'all', label: 'Semua' },
@@ -344,8 +344,8 @@ export default function Dashboard({
                             onClick={() => setTxTab(tab.id)}
                             className={`rounded-lg py-1.5 text-xs font-bold transition-all ${
                                 txTab === tab.id
-                                    ? 'bg-white text-slate-900 shadow-xs'
-                                    : 'text-slate-500 hover:text-slate-800'
+                                    ? 'bg-white text-slate-900 shadow-xs dark:bg-dark-card dark:text-slate-100'
+                                    : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200'
                             }`}
                         >
                             {tab.label}
@@ -354,14 +354,14 @@ export default function Dashboard({
                 </div>
 
                 {filteredRecentTransactions.length === 0 ? (
-                    <div className="py-8 text-center text-slate-400">
+                    <div className="py-8 text-center text-slate-400 dark:text-slate-500">
                         <Wallet className="mx-auto mb-2 h-9 w-9 opacity-30" />
                         <p className="text-xs">
                             Belum ada transaksi di kategori ini.
                         </p>
                     </div>
                 ) : (
-                    <div className="divide-y divide-slate-100">
+                    <div className="divide-y divide-slate-100 dark:divide-dark-border">
                         {filteredRecentTransactions.map((tx) => {
                             const isIncome = tx.type === 'income';
                             const isTransfer = tx.type === 'transfer';
@@ -381,10 +381,10 @@ export default function Dashboard({
                                         <div
                                             className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${
                                                 isIncome
-                                                    ? 'bg-emerald-100 text-emerald-700'
+                                                    ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-400'
                                                     : isTransfer
-                                                      ? 'bg-brand-100 text-brand-700'
-                                                      : 'bg-rose-100 text-rose-700'
+                                                      ? 'bg-brand-100 text-brand-700 dark:bg-brand-500/15 dark:text-brand-400'
+                                                      : 'bg-rose-100 text-rose-700 dark:bg-rose-500/15 dark:text-rose-400'
                                             }`}
                                         >
                                             {tx.category ? (
@@ -401,14 +401,14 @@ export default function Dashboard({
                                             )}
                                         </div>
                                         <div className="min-w-0 flex-1">
-                                            <p className="truncate text-xs font-bold text-slate-900 sm:text-sm">
+                                            <p className="truncate text-xs font-bold text-slate-900 sm:text-sm dark:text-slate-100">
                                                 {tx.notes ||
                                                     (isTransfer
                                                         ? 'Transfer Kantong'
                                                         : tx.category?.name ||
                                                           'Transaksi')}
                                             </p>
-                                            <p className="mt-0.5 truncate text-[11px] text-slate-500">
+                                            <p className="mt-0.5 truncate text-[11px] text-slate-500 dark:text-slate-400">
                                                 {formatDateGroupLabel(
                                                     tx.transaction_date,
                                                 )}{' '}
@@ -424,10 +424,10 @@ export default function Dashboard({
                                         <span
                                             className={`text-xs font-black tabular-nums sm:text-sm ${
                                                 isIncome
-                                                    ? 'text-emerald-700'
+                                                    ? 'text-emerald-700 dark:text-emerald-400'
                                                     : isTransfer
-                                                      ? 'text-brand-700'
-                                                      : 'text-rose-700'
+                                                      ? 'text-brand-700 dark:text-brand-400'
+                                                      : 'text-rose-700 dark:text-rose-400'
                                             }`}
                                         >
                                             {maskAmount(
@@ -438,7 +438,7 @@ export default function Dashboard({
                                             type="button"
                                             onClick={() => setEditingTx(tx)}
                                             aria-label="Edit transaksi"
-                                            className="hidden rounded-lg p-1.5 text-slate-400 hover:bg-brand-50 hover:text-brand-600 sm:inline-flex"
+                                            className="hidden rounded-lg p-1.5 text-slate-400 hover:bg-brand-50 hover:text-brand-600 sm:inline-flex dark:text-slate-500 dark:hover:bg-brand-500/15 dark:hover:text-brand-400"
                                         >
                                             <Pencil className="h-3.5 w-3.5" />
                                         </button>
@@ -448,7 +448,7 @@ export default function Dashboard({
                                                 setDeleteTxTarget(tx)
                                             }
                                             aria-label="Hapus transaksi"
-                                            className="rounded-lg p-1.5 text-slate-400 hover:bg-rose-50 hover:text-rose-600"
+                                            className="rounded-lg p-1.5 text-slate-400 hover:bg-rose-50 hover:text-rose-600 dark:text-slate-500 dark:hover:bg-rose-500/15 dark:hover:text-rose-400"
                                         >
                                             <Trash2 className="h-3.5 w-3.5" />
                                         </button>
@@ -461,23 +461,23 @@ export default function Dashboard({
             </GlassCard>
 
             {/* Interactive Tabbed Analytics (Touch-Friendly!) */}
-            <GlassCard className="mb-5 bg-white p-4 sm:p-6" hover={false}>
+            <GlassCard className="mb-5 p-4 sm:p-6" hover={false}>
                 <div className="mb-4 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
                     <div className="flex items-center gap-2">
-                        <PieChart className="h-4 w-4 text-brand-600" />
-                        <h2 className="text-sm font-bold text-slate-900 sm:text-base">
+                        <PieChart className="h-4 w-4 text-brand-600 dark:text-brand-400" />
+                        <h2 className="text-sm font-bold text-slate-900 sm:text-base dark:text-slate-100">
                             Analisis Visual
                         </h2>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-1 rounded-xl border border-slate-200 bg-slate-100 p-1 sm:w-64">
+                    <div className="grid grid-cols-2 gap-1 rounded-xl border border-slate-200 bg-slate-100 p-1 sm:w-64 dark:border-dark-border dark:bg-dark-elevated">
                         <button
                             type="button"
                             onClick={() => setChartTab('donut')}
                             className={`rounded-lg py-1.5 text-xs font-bold transition-all ${
                                 chartTab === 'donut'
-                                    ? 'bg-white text-slate-900 shadow-xs'
-                                    : 'text-slate-500 hover:text-slate-800'
+                                    ? 'bg-white text-slate-900 shadow-xs dark:bg-dark-card dark:text-slate-100'
+                                    : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200'
                             }`}
                         >
                             Per Kategori
@@ -487,8 +487,8 @@ export default function Dashboard({
                             onClick={() => setChartTab('trend')}
                             className={`rounded-lg py-1.5 text-xs font-bold transition-all ${
                                 chartTab === 'trend'
-                                    ? 'bg-white text-slate-900 shadow-xs'
-                                    : 'text-slate-500 hover:text-slate-800'
+                                    ? 'bg-white text-slate-900 shadow-xs dark:bg-dark-card dark:text-slate-100'
+                                    : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200'
                             }`}
                         >
                             Tren 6 Bulan
@@ -498,7 +498,7 @@ export default function Dashboard({
 
                 {chartTab === 'donut' ? (
                     expenseByCategory.length === 0 ? (
-                        <div className="py-8 text-center text-slate-400">
+                        <div className="py-8 text-center text-slate-400 dark:text-slate-500">
                             <PieChart className="mx-auto mb-2 h-9 w-9 opacity-30" />
                             <p className="text-xs">
                                 Belum ada pengeluaran pada periode ini.
@@ -567,12 +567,12 @@ export default function Dashboard({
                                         })()}
                                     </svg>
                                     <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-4 text-center">
-                                        <span className="max-w-full truncate text-[10px] font-semibold text-slate-500">
+                                        <span className="max-w-full truncate text-[10px] font-semibold text-slate-500 dark:text-slate-400">
                                             {activeCategory
                                                 ? activeCategory.name
                                                 : 'Total Keluar'}
                                         </span>
-                                        <span className="mt-0.5 text-xs font-extrabold text-slate-900 tabular-nums">
+                                        <span className="mt-0.5 text-xs font-extrabold text-slate-900 tabular-nums dark:text-slate-100">
                                             {maskAmount(
                                                 formatCompactRupiah(
                                                     activeCategory
@@ -582,13 +582,13 @@ export default function Dashboard({
                                             )}
                                         </span>
                                         {activeCategory && (
-                                            <span className="text-[10px] font-bold text-brand-600">
+                                            <span className="text-[10px] font-bold text-brand-600 dark:text-brand-400">
                                                 {activeCategory.percentage}%
                                             </span>
                                         )}
                                     </div>
                                 </div>
-                                <p className="mt-1 text-[11px] text-slate-400">
+                                <p className="mt-1 text-[11px] text-slate-400 dark:text-slate-500">
                                     Ketuk warna atau daftar untuk detail
                                 </p>
                             </div>
@@ -608,8 +608,8 @@ export default function Dashboard({
                                             }
                                             className={`flex w-full items-center justify-between rounded-xl border p-2.5 text-left text-xs transition-all ${
                                                 isActive
-                                                    ? 'border-brand-300 bg-brand-50 ring-1 ring-brand-300'
-                                                    : 'border-slate-200 bg-slate-50 hover:bg-slate-100'
+                                                    ? 'border-brand-300 bg-brand-50 ring-1 ring-brand-300 dark:border-brand-500/60 dark:bg-brand-500/15 dark:ring-brand-500/40'
+                                                    : 'border-slate-200 bg-slate-50 hover:bg-slate-100 dark:border-dark-border dark:bg-dark-elevated/60 dark:hover:bg-dark-elevated'
                                             }`}
                                         >
                                             <div className="flex min-w-0 items-center gap-2">
@@ -620,17 +620,17 @@ export default function Dashboard({
                                                             cat.color,
                                                     }}
                                                 />
-                                                <span className="truncate font-semibold text-slate-800">
+                                                <span className="truncate font-semibold text-slate-800 dark:text-slate-100">
                                                     {cat.name}
                                                 </span>
                                             </div>
                                             <div className="flex shrink-0 items-center gap-2.5">
-                                                <span className="font-bold text-slate-900 tabular-nums">
+                                                <span className="font-bold text-slate-900 tabular-nums dark:text-slate-100">
                                                     {maskAmount(
                                                         formatRupiah(cat.total),
                                                     )}
                                                 </span>
-                                                <span className="w-10 text-right font-mono text-[11px] text-slate-500">
+                                                <span className="w-10 text-right font-mono text-[11px] text-slate-500 dark:text-slate-400">
                                                     {cat.percentage}%
                                                 </span>
                                             </div>
@@ -644,13 +644,13 @@ export default function Dashboard({
                     <div>
                         {/* Touch-Friendly Selected Month Readout */}
                         {selectedTrend && (
-                            <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-slate-200 bg-slate-50 p-3 text-xs">
-                                <span className="font-bold text-slate-900">
+                            <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-slate-200 bg-slate-50 p-3 text-xs dark:border-dark-border dark:bg-dark-elevated/60">
+                                <span className="font-bold text-slate-900 dark:text-slate-100">
                                     {selectedTrend.fullMonth ||
                                         selectedTrend.month}
                                 </span>
                                 <div className="flex items-center gap-3 tabular-nums">
-                                    <span className="font-bold text-emerald-700">
+                                    <span className="font-bold text-emerald-700 dark:text-emerald-400">
                                         +
                                         {maskAmount(
                                             formatCompactRupiah(
@@ -658,7 +658,7 @@ export default function Dashboard({
                                             ),
                                         )}
                                     </span>
-                                    <span className="font-bold text-rose-700">
+                                    <span className="font-bold text-rose-700 dark:text-rose-400">
                                         -
                                         {maskAmount(
                                             formatCompactRupiah(
@@ -670,7 +670,7 @@ export default function Dashboard({
                             </div>
                         )}
 
-                        <div className="grid h-44 grid-cols-6 items-end gap-2 border-b border-slate-200 px-1 pb-2 sm:gap-4">
+                        <div className="grid h-44 grid-cols-6 items-end gap-2 border-b border-slate-200 px-1 pb-2 sm:gap-4 dark:border-dark-border">
                             {monthlyTrends.map((trend, i) => {
                                 const incomeHeight = Math.max(
                                     6,
@@ -689,8 +689,8 @@ export default function Dashboard({
                                         onClick={() => setActiveTrendIdx(i)}
                                         className={`flex h-full flex-col items-center justify-end gap-1.5 rounded-xl p-1 transition-colors ${
                                             isSelected
-                                                ? 'bg-brand-50/70'
-                                                : 'hover:bg-slate-50'
+                                                ? 'bg-brand-50/70 dark:bg-brand-500/15'
+                                                : 'hover:bg-slate-50 dark:hover:bg-dark-elevated/60'
                                         }`}
                                     >
                                         <div className="flex h-full w-full items-end justify-center gap-1">
@@ -700,8 +700,8 @@ export default function Dashboard({
                                                 }}
                                                 className={`w-3 rounded-t transition-all duration-300 sm:w-4 ${
                                                     isSelected
-                                                        ? 'bg-emerald-600'
-                                                        : 'bg-emerald-500/75'
+                                                        ? 'bg-emerald-600 dark:bg-emerald-400'
+                                                        : 'bg-emerald-500/75 dark:bg-emerald-500/55'
                                                 }`}
                                             />
                                             <div
@@ -710,16 +710,16 @@ export default function Dashboard({
                                                 }}
                                                 className={`w-3 rounded-t transition-all duration-300 sm:w-4 ${
                                                     isSelected
-                                                        ? 'bg-rose-600'
-                                                        : 'bg-rose-500/75'
+                                                        ? 'bg-rose-600 dark:bg-rose-400'
+                                                        : 'bg-rose-500/75 dark:bg-rose-500/55'
                                                 }`}
                                             />
                                         </div>
                                         <span
                                             className={`text-[11px] font-bold ${
                                                 isSelected
-                                                    ? 'text-brand-700'
-                                                    : 'text-slate-500'
+                                                    ? 'text-brand-700 dark:text-brand-400'
+                                                    : 'text-slate-500 dark:text-slate-400'
                                             }`}
                                         >
                                             {trend.month}
@@ -728,7 +728,7 @@ export default function Dashboard({
                                 );
                             })}
                         </div>
-                        <p className="mt-2 text-center text-[11px] text-slate-400">
+                        <p className="mt-2 text-center text-[11px] text-slate-400 dark:text-slate-500">
                             Ketuk kolom bulan untuk melihat detail nominal
                         </p>
                     </div>

@@ -167,7 +167,7 @@ export function WalletManagerModal({
                             {accounts.map((acc) => (
                                 <div
                                     key={acc.id}
-                                    className="flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-slate-50 p-3.5"
+                                    className="flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-slate-50 p-3.5 dark:border-dark-border dark:bg-dark-elevated/60"
                                 >
                                     <div className="flex min-w-0 items-center gap-3">
                                         <div
@@ -183,10 +183,10 @@ export function WalletManagerModal({
                                             />
                                         </div>
                                         <div className="min-w-0">
-                                            <p className="truncate text-sm font-bold text-slate-900">
+                                            <p className="truncate text-sm font-bold text-slate-900 dark:text-slate-100">
                                                 {acc.name}
                                             </p>
-                                            <p className="text-xs font-semibold text-brand-700 tabular-nums">
+                                            <p className="text-xs font-semibold text-brand-700 tabular-nums dark:text-brand-400">
                                                 {formatRupiah(
                                                     acc.current_balance,
                                                 )}
@@ -199,7 +199,7 @@ export function WalletManagerModal({
                                             type="button"
                                             onClick={() => openEditForm(acc)}
                                             aria-label={`Edit ${acc.name}`}
-                                            className="rounded-xl p-2 text-slate-500 transition-colors hover:bg-brand-50 hover:text-brand-700"
+                                            className="rounded-xl p-2 text-slate-500 transition-colors hover:bg-brand-50 hover:text-brand-700 dark:text-slate-400 dark:hover:bg-brand-500/15 dark:hover:text-brand-400"
                                         >
                                             <Pencil className="h-4 w-4" />
                                         </button>
@@ -210,7 +210,7 @@ export function WalletManagerModal({
                                                     setDeleteTarget(acc)
                                                 }
                                                 aria-label={`Hapus ${acc.name}`}
-                                                className="rounded-xl p-2 text-slate-400 transition-colors hover:bg-rose-50 hover:text-rose-600"
+                                                className="rounded-xl p-2 text-slate-400 transition-colors hover:bg-rose-50 hover:text-rose-600 dark:text-slate-500 dark:hover:bg-rose-500/15 dark:hover:text-rose-400"
                                             >
                                                 <Trash2 className="h-4 w-4" />
                                             </button>
@@ -237,14 +237,14 @@ export function WalletManagerModal({
                         <button
                             type="button"
                             onClick={() => setMode('list')}
-                            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900"
+                            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100"
                         >
                             <ArrowLeft className="h-3.5 w-3.5" />
                             <span>Kembali ke daftar kantong</span>
                         </button>
 
                         <div>
-                            <label className="mb-1.5 block text-xs font-semibold text-slate-700">
+                            <label className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
                                 Tipe Kantong
                             </label>
                             <div className="grid grid-cols-4 gap-2">
@@ -257,8 +257,8 @@ export function WalletManagerModal({
                                         }
                                         className={`rounded-xl border px-2 py-2.5 text-xs font-bold transition-all ${
                                             data.type === t.value
-                                                ? 'border-brand-600 bg-brand-50 text-brand-700'
-                                                : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
+                                                ? 'border-brand-600 bg-brand-50 text-brand-700 dark:border-brand-500 dark:bg-brand-500/15 dark:text-brand-300'
+                                                : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50 dark:border-dark-border dark:bg-dark-elevated dark:text-slate-300 dark:hover:bg-dark-hover'
                                         }`}
                                     >
                                         {t.label}
@@ -268,7 +268,7 @@ export function WalletManagerModal({
                         </div>
 
                         <div>
-                            <label className="mb-1.5 block text-xs font-semibold text-slate-700">
+                            <label className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
                                 Nama Kantong / Rekening
                             </label>
                             <input
@@ -279,10 +279,10 @@ export function WalletManagerModal({
                                 onChange={(e) =>
                                     setData('name', e.target.value)
                                 }
-                                className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-brand-600 focus:outline-none"
+                                className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-brand-600 focus:outline-none dark:border-dark-border-strong dark:bg-dark-elevated dark:text-slate-100 dark:placeholder-slate-500 dark:focus:border-brand-500"
                             />
                             {errors.name && (
-                                <p className="mt-1 text-xs text-rose-600">
+                                <p className="mt-1 text-xs text-rose-600 dark:text-rose-400">
                                     {errors.name}
                                 </p>
                             )}
@@ -312,7 +312,7 @@ export function WalletManagerModal({
                         />
 
                         <div>
-                            <label className="mb-1.5 block text-xs font-semibold text-slate-700">
+                            <label className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
                                 Warna Kartu
                             </label>
                             <div className="flex gap-2">
@@ -323,7 +323,7 @@ export function WalletManagerModal({
                                         onClick={() => setData('color', c)}
                                         className={`flex h-7 w-7 items-center justify-center rounded-full transition-transform ${
                                             data.color === c
-                                                ? 'scale-110 ring-2 ring-slate-400 ring-offset-2'
+                                                ? 'scale-110 ring-2 ring-slate-400 ring-offset-2 dark:ring-offset-dark-card'
                                                 : ''
                                         }`}
                                         style={{ backgroundColor: c }}

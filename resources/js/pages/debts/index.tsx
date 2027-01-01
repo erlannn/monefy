@@ -164,7 +164,7 @@ export default function DebtsIndex({
         if (d.status === 'paid' || !d.due_date_formatted) return null;
         if (d.is_overdue) {
             return (
-                <span className="inline-flex items-center gap-1 rounded-full bg-rose-100 px-2 py-0.5 text-[10px] font-bold text-rose-700">
+                <span className="inline-flex items-center gap-1 rounded-full bg-rose-100 px-2 py-0.5 text-[10px] font-bold text-rose-700 dark:bg-rose-500/15 dark:text-rose-400">
                     <AlertCircle className="h-3 w-3" />
                     Lewat Tempo ({d.due_date_formatted})
                 </span>
@@ -176,7 +176,7 @@ export default function DebtsIndex({
             d.days_until_due <= 3
         ) {
             return (
-                <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-800">
+                <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-800 dark:bg-amber-500/15 dark:text-amber-300">
                     <Calendar className="h-3 w-3" />
                     {d.days_until_due === 0
                         ? 'Jatuh Tempo Hari Ini'
@@ -185,8 +185,8 @@ export default function DebtsIndex({
             );
         }
         return (
-            <span className="inline-flex items-center gap-1 text-[11px] text-slate-500">
-                <Calendar className="h-3 w-3 text-slate-400" />
+            <span className="inline-flex items-center gap-1 text-[11px] text-slate-500 dark:text-slate-400">
+                <Calendar className="h-3 w-3 text-slate-400 dark:text-slate-500" />
                 {d.due_date_formatted}
             </span>
         );
@@ -215,10 +215,10 @@ export default function DebtsIndex({
             {/* Header */}
             <div className="mb-4 flex items-center justify-between gap-3">
                 <div>
-                    <h1 className="text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">
+                    <h1 className="text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl dark:text-slate-100">
                         Hutang & Piutang
                     </h1>
-                    <p className="mt-0.5 text-xs text-slate-500">
+                    <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
                         Pantau kewajiban bayar dan tagihan masuk
                     </p>
                 </div>
@@ -234,40 +234,42 @@ export default function DebtsIndex({
 
             {/* Compact Summary Strip */}
             <div className="mb-3 grid grid-cols-2 gap-2.5 sm:gap-4">
-                <div className="rounded-2xl border border-rose-200 bg-white p-3.5 shadow-2xs sm:p-4">
-                    <span className="block text-[11px] font-bold tracking-wider text-rose-700 uppercase">
+                <div className="rounded-2xl border border-rose-200 bg-white p-3.5 shadow-2xs sm:p-4 dark:border-rose-500/30 dark:bg-dark-card dark:shadow-none">
+                    <span className="block text-[11px] font-bold tracking-wider text-rose-700 uppercase dark:text-rose-400">
                         Sisa Hutang Saya
                     </span>
-                    <div className="mt-0.5 truncate text-lg font-black text-rose-700 tabular-nums sm:text-2xl">
+                    <div className="mt-0.5 truncate text-lg font-black text-rose-700 tabular-nums sm:text-2xl dark:text-rose-400">
                         {maskAmount(formatRupiah(summary.sisaHutang))}
                     </div>
-                    <span className="mt-0.5 block text-[11px] text-slate-500 tabular-nums">
+                    <span className="mt-0.5 block text-[11px] text-slate-500 tabular-nums dark:text-slate-400">
                         Total:{' '}
                         {maskAmount(formatCompactRupiah(summary.totalHutang))}
                     </span>
                 </div>
 
-                <div className="rounded-2xl border border-brand-200 bg-white p-3.5 shadow-2xs sm:p-4">
-                    <span className="block text-[11px] font-bold tracking-wider text-brand-700 uppercase">
+                <div className="rounded-2xl border border-brand-200 bg-white p-3.5 shadow-2xs sm:p-4 dark:border-brand-500/30 dark:bg-dark-card dark:shadow-none">
+                    <span className="block text-[11px] font-bold tracking-wider text-brand-700 uppercase dark:text-brand-400">
                         Sisa Piutang Orang
                     </span>
-                    <div className="mt-0.5 truncate text-lg font-black text-brand-700 tabular-nums sm:text-2xl">
+                    <div className="mt-0.5 truncate text-lg font-black text-brand-700 tabular-nums sm:text-2xl dark:text-brand-400">
                         {maskAmount(formatRupiah(summary.sisaPiutang))}
                     </div>
-                    <span className="mt-0.5 block text-[11px] text-slate-500 tabular-nums">
+                    <span className="mt-0.5 block text-[11px] text-slate-500 tabular-nums dark:text-slate-400">
                         Total:{' '}
                         {maskAmount(formatCompactRupiah(summary.totalPiutang))}
                     </span>
                 </div>
             </div>
 
-            <div className="mb-4 flex items-center justify-between rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-xs shadow-2xs">
-                <span className="font-medium text-slate-600">
+            <div className="mb-4 flex items-center justify-between rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-xs shadow-2xs dark:border-dark-border dark:bg-dark-card dark:shadow-none">
+                <span className="font-medium text-slate-600 dark:text-slate-400">
                     Posisi Bersih (Piutang - Hutang):
                 </span>
                 <span
                     className={`font-black tabular-nums ${
-                        netPosition >= 0 ? 'text-emerald-700' : 'text-rose-700'
+                        netPosition >= 0
+                            ? 'text-emerald-700 dark:text-emerald-400'
+                            : 'text-rose-700 dark:text-rose-400'
                     }`}
                 >
                     {maskAmount(
@@ -280,13 +282,13 @@ export default function DebtsIndex({
             <div className="mb-4 space-y-2.5">
                 <div className="flex gap-2">
                     <div className="relative flex-1">
-                        <Search className="absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                        <Search className="absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400 dark:text-slate-500" />
                         <input
                             type="text"
                             placeholder="Cari nama pihak atau catatan..."
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
-                            className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pr-9 pl-10 text-xs text-slate-900 placeholder-slate-400 shadow-2xs focus:border-brand-600 focus:outline-none sm:text-sm"
+                            className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pr-9 pl-10 text-xs text-slate-900 placeholder-slate-400 shadow-2xs focus:border-brand-600 focus:outline-none sm:text-sm dark:border-dark-border dark:bg-dark-card dark:text-slate-100 dark:placeholder-slate-500 dark:shadow-none dark:focus:border-brand-500"
                         />
                         {search && (
                             <button
@@ -295,7 +297,7 @@ export default function DebtsIndex({
                                     setSearch('');
                                     applyFilter({ search: '' });
                                 }}
-                                className="absolute top-1/2 right-2.5 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-600"
+                                className="absolute top-1/2 right-2.5 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-600 dark:text-slate-500 dark:hover:text-slate-200"
                             >
                                 <X className="h-3.5 w-3.5" />
                             </button>
@@ -307,7 +309,7 @@ export default function DebtsIndex({
                         onChange={(e) =>
                             applyFilter({ status: e.target.value })
                         }
-                        className="rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs font-semibold text-slate-700 shadow-2xs focus:border-brand-600 focus:outline-none"
+                        className="rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs font-semibold text-slate-700 shadow-2xs focus:border-brand-600 focus:outline-none dark:border-dark-border dark:bg-dark-card dark:text-slate-200 dark:shadow-none dark:focus:border-brand-500"
                     >
                         <option value="">Semua Status</option>
                         <option value="unpaid">Belum Lunas</option>
@@ -317,14 +319,14 @@ export default function DebtsIndex({
                 </div>
 
                 {/* Segmented Type Filter */}
-                <div className="grid grid-cols-3 gap-1 rounded-xl bg-slate-200/70 p-1">
+                <div className="grid grid-cols-3 gap-1 rounded-xl bg-slate-200/70 p-1 dark:bg-dark-elevated">
                     <button
                         type="button"
                         onClick={() => applyFilter({ type: '' })}
                         className={`rounded-lg py-2 text-xs font-bold transition-all ${
                             !filters.type
-                                ? 'bg-white text-slate-900 shadow-xs'
-                                : 'text-slate-600'
+                                ? 'bg-white text-slate-900 shadow-xs dark:bg-dark-card dark:text-slate-100'
+                                : 'text-slate-600 dark:text-slate-400 dark:hover:text-slate-200'
                         }`}
                     >
                         Semua
@@ -334,8 +336,8 @@ export default function DebtsIndex({
                         onClick={() => applyFilter({ type: 'debt' })}
                         className={`rounded-lg py-2 text-xs font-bold transition-all ${
                             filters.type === 'debt'
-                                ? 'bg-white text-rose-700 shadow-xs'
-                                : 'text-slate-600'
+                                ? 'bg-white text-rose-700 shadow-xs dark:bg-dark-card dark:text-rose-400'
+                                : 'text-slate-600 dark:text-slate-400 dark:hover:text-slate-200'
                         }`}
                     >
                         Hutang Saya
@@ -345,8 +347,8 @@ export default function DebtsIndex({
                         onClick={() => applyFilter({ type: 'receivable' })}
                         className={`rounded-lg py-2 text-xs font-bold transition-all ${
                             filters.type === 'receivable'
-                                ? 'bg-white text-brand-700 shadow-xs'
-                                : 'text-slate-600'
+                                ? 'bg-white text-brand-700 shadow-xs dark:bg-dark-card dark:text-brand-400'
+                                : 'text-slate-600 dark:text-slate-400 dark:hover:text-slate-200'
                         }`}
                     >
                         Piutang Orang
@@ -357,14 +359,14 @@ export default function DebtsIndex({
             {/* Empty State */}
             {debts.length === 0 ? (
                 <GlassCard
-                    className="bg-white py-14 text-center text-slate-500"
+                    className="py-14 text-center text-slate-500 dark:text-slate-400"
                     hover={false}
                 >
-                    <HandCoins className="mx-auto mb-3 h-11 w-11 text-slate-300" />
-                    <p className="text-sm font-bold text-slate-700">
+                    <HandCoins className="mx-auto mb-3 h-11 w-11 text-slate-300 dark:text-slate-600" />
+                    <p className="text-sm font-bold text-slate-700 dark:text-slate-200">
                         Belum ada catatan ditemukan.
                     </p>
-                    <p className="mt-1 text-xs text-slate-500">
+                    <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
                         Tekan &ldquo;Catat Baru&rdquo; untuk menambahkan hutang
                         atau piutang.
                     </p>
@@ -380,10 +382,10 @@ export default function DebtsIndex({
                             return (
                                 <div
                                     key={d.id}
-                                    className={`space-y-3 rounded-2xl border p-4 shadow-2xs ${
+                                    className={`space-y-3 rounded-2xl border p-4 shadow-2xs dark:shadow-none ${
                                         isPaid
-                                            ? 'border-slate-200 bg-slate-50/80 opacity-85'
-                                            : 'border-slate-200 bg-white'
+                                            ? 'border-slate-200 bg-slate-50/80 opacity-85 dark:border-dark-border dark:bg-dark-card/60'
+                                            : 'border-slate-200 bg-white dark:border-dark-border dark:bg-dark-card'
                                     }`}
                                 >
                                     <div className="flex items-start justify-between gap-2">
@@ -392,8 +394,8 @@ export default function DebtsIndex({
                                                 <span
                                                     className={`rounded-md px-2 py-0.5 text-[10px] font-bold uppercase ${
                                                         isDebt
-                                                            ? 'bg-rose-100 text-rose-700'
-                                                            : 'bg-brand-100 text-brand-700'
+                                                            ? 'bg-rose-100 text-rose-700 dark:bg-rose-500/15 dark:text-rose-400'
+                                                            : 'bg-brand-100 text-brand-700 dark:bg-brand-500/15 dark:text-brand-400'
                                                     }`}
                                                 >
                                                     {isDebt
@@ -403,11 +405,11 @@ export default function DebtsIndex({
                                                 <span
                                                     className={`rounded-md px-2 py-0.5 text-[10px] font-bold ${
                                                         d.status === 'paid'
-                                                            ? 'bg-emerald-100 text-emerald-700'
+                                                            ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-400'
                                                             : d.status ===
                                                                 'partially_paid'
-                                                              ? 'bg-amber-100 text-amber-700'
-                                                              : 'bg-slate-100 text-slate-600'
+                                                              ? 'bg-amber-100 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300'
+                                                              : 'bg-slate-100 text-slate-600 dark:bg-dark-elevated dark:text-slate-300'
                                                     }`}
                                                 >
                                                     {d.status === 'paid'
@@ -418,22 +420,22 @@ export default function DebtsIndex({
                                                           : 'Belum Lunas'}
                                                 </span>
                                             </div>
-                                            <h3 className="mt-1.5 truncate text-sm font-extrabold text-slate-900">
+                                            <h3 className="mt-1.5 truncate text-sm font-extrabold text-slate-900 dark:text-slate-100">
                                                 {d.person_name}
                                             </h3>
                                         </div>
 
                                         <div className="shrink-0 text-right">
-                                            <span className="block text-[10px] font-bold text-slate-400 uppercase">
+                                            <span className="block text-[10px] font-bold text-slate-400 uppercase dark:text-slate-500">
                                                 Sisa
                                             </span>
                                             <span
                                                 className={`text-base font-black tabular-nums ${
                                                     isPaid
-                                                        ? 'text-slate-400 line-through'
+                                                        ? 'text-slate-400 line-through dark:text-slate-500'
                                                         : isDebt
-                                                          ? 'text-rose-700'
-                                                          : 'text-brand-700'
+                                                          ? 'text-rose-700 dark:text-rose-400'
+                                                          : 'text-brand-700 dark:text-brand-400'
                                                 }`}
                                             >
                                                 {maskAmount(
@@ -447,7 +449,7 @@ export default function DebtsIndex({
 
                                     {/* Progress Bar */}
                                     <div className="space-y-1">
-                                        <div className="flex justify-between text-[11px] text-slate-500 tabular-nums">
+                                        <div className="flex justify-between text-[11px] text-slate-500 tabular-nums dark:text-slate-400">
                                             <span>
                                                 Terbayar:{' '}
                                                 {maskAmount(
@@ -462,11 +464,11 @@ export default function DebtsIndex({
                                                     ),
                                                 )}
                                             </span>
-                                            <span className="font-bold text-slate-700">
+                                            <span className="font-bold text-slate-700 dark:text-slate-200">
                                                 {d.percentage}%
                                             </span>
                                         </div>
-                                        <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
+                                        <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-dark-elevated">
                                             <div
                                                 style={{
                                                     width: `${Math.min(100, d.percentage)}%`,
@@ -476,7 +478,7 @@ export default function DebtsIndex({
                                                         ? 'bg-emerald-500'
                                                         : isDebt
                                                           ? 'bg-rose-500'
-                                                          : 'bg-brand-600'
+                                                          : 'bg-brand-600 dark:bg-brand-500'
                                                 }`}
                                             />
                                         </div>
@@ -485,7 +487,7 @@ export default function DebtsIndex({
                                     {(d.notes || d.due_date_formatted) && (
                                         <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                                             {d.notes && (
-                                                <p className="max-w-full truncate text-xs text-slate-500">
+                                                <p className="max-w-full truncate text-xs text-slate-500 dark:text-slate-400">
                                                     {d.notes}
                                                 </p>
                                             )}
@@ -494,7 +496,7 @@ export default function DebtsIndex({
                                     )}
 
                                     {/* Mobile Action Row */}
-                                    <div className="flex items-center gap-2 border-t border-slate-100 pt-2">
+                                    <div className="flex items-center gap-2 border-t border-slate-100 pt-2 dark:border-dark-border">
                                         {!isPaid && (
                                             <button
                                                 type="button"
@@ -515,7 +517,7 @@ export default function DebtsIndex({
                                         <button
                                             type="button"
                                             onClick={() => openEditModal(d)}
-                                            className={`flex items-center justify-center gap-1 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-50 ${
+                                            className={`flex items-center justify-center gap-1 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-50 dark:border-dark-border dark:bg-dark-elevated dark:text-slate-200 dark:hover:bg-dark-hover ${
                                                 isPaid ? 'flex-1' : ''
                                             }`}
                                         >
@@ -526,7 +528,7 @@ export default function DebtsIndex({
                                             type="button"
                                             onClick={() => setDeleteTarget(d)}
                                             aria-label="Hapus catatan"
-                                            className="rounded-xl border border-slate-200 p-2.5 text-slate-400 hover:bg-rose-50 hover:text-rose-600"
+                                            className="rounded-xl border border-slate-200 p-2.5 text-slate-400 hover:bg-rose-50 hover:text-rose-600 dark:border-dark-border dark:text-slate-500 dark:hover:bg-rose-500/15 dark:hover:text-rose-400"
                                         >
                                             <Trash2 className="h-4 w-4" />
                                         </button>
@@ -538,12 +540,12 @@ export default function DebtsIndex({
 
                     {/* DESKTOP TABLE */}
                     <GlassCard
-                        className="hidden overflow-hidden bg-white p-0 md:block"
+                        className="hidden overflow-hidden p-0 md:block"
                         hover={false}
                     >
                         <div className="overflow-x-auto">
                             <table className="w-full text-left text-xs">
-                                <thead className="border-b border-slate-200 bg-slate-50 text-[11px] font-bold tracking-wider text-slate-500 uppercase">
+                                <thead className="border-b border-slate-200 bg-slate-50 text-[11px] font-bold tracking-wider text-slate-500 uppercase dark:border-dark-border dark:bg-dark-elevated/60 dark:text-slate-400">
                                     <tr>
                                         <th className="px-5 py-3.5">
                                             Tipe & Pihak
@@ -568,7 +570,7 @@ export default function DebtsIndex({
                                         </th>
                                     </tr>
                                 </thead>
-                                <tbody className="divide-y divide-slate-100 text-slate-700">
+                                <tbody className="divide-y divide-slate-100 text-slate-700 dark:divide-dark-border dark:text-slate-300">
                                     {debts.map((d) => {
                                         const isDebt = d.type === 'debt';
                                         const isPaid = d.status === 'paid';
@@ -576,28 +578,28 @@ export default function DebtsIndex({
                                         return (
                                             <tr
                                                 key={d.id}
-                                                className="transition-colors hover:bg-slate-50/80"
+                                                className="transition-colors hover:bg-slate-50/80 dark:hover:bg-dark-elevated/40"
                                             >
                                                 <td className="px-5 py-4">
                                                     <div className="flex items-center gap-3">
                                                         <div
                                                             className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${
                                                                 isDebt
-                                                                    ? 'bg-rose-100 text-rose-700'
-                                                                    : 'bg-brand-100 text-brand-700'
+                                                                    ? 'bg-rose-100 text-rose-700 dark:bg-rose-500/15 dark:text-rose-400'
+                                                                    : 'bg-brand-100 text-brand-700 dark:bg-brand-500/15 dark:text-brand-400'
                                                             }`}
                                                         >
                                                             <HandCoins className="h-4 w-4" />
                                                         </div>
                                                         <div>
-                                                            <span className="block text-sm font-bold text-slate-900">
+                                                            <span className="block text-sm font-bold text-slate-900 dark:text-slate-100">
                                                                 {d.person_name}
                                                             </span>
                                                             <span
                                                                 className={`rounded px-1.5 py-0.5 text-[10px] font-bold tracking-wider uppercase ${
                                                                     isDebt
-                                                                        ? 'bg-rose-50 text-rose-700'
-                                                                        : 'bg-brand-50 text-brand-700'
+                                                                        ? 'bg-rose-50 text-rose-700 dark:bg-rose-500/15 dark:text-rose-400'
+                                                                        : 'bg-brand-50 text-brand-700 dark:bg-brand-500/15 dark:text-brand-400'
                                                                 }`}
                                                             >
                                                                 {isDebt
@@ -605,25 +607,25 @@ export default function DebtsIndex({
                                                                     : 'Piutang ke Saya'}
                                                             </span>
                                                             {d.notes && (
-                                                                <p className="mt-0.5 text-[11px] text-slate-500">
+                                                                <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
                                                                     {d.notes}
                                                                 </p>
                                                             )}
                                                         </div>
                                                     </div>
                                                 </td>
-                                                <td className="px-4 py-4 text-right font-bold text-slate-900 tabular-nums">
+                                                <td className="px-4 py-4 text-right font-bold text-slate-900 tabular-nums dark:text-slate-100">
                                                     {maskAmount(
                                                         formatRupiah(d.amount),
                                                     )}
                                                 </td>
-                                                <td className="px-4 py-4 text-right font-semibold text-slate-600 tabular-nums">
+                                                <td className="px-4 py-4 text-right font-semibold text-slate-600 tabular-nums dark:text-slate-300">
                                                     {maskAmount(
                                                         formatRupiah(
                                                             d.paid_amount,
                                                         ),
                                                     )}
-                                                    <span className="block text-[10px] text-slate-400">
+                                                    <span className="block text-[10px] text-slate-400 dark:text-slate-500">
                                                         {d.percentage}%
                                                     </span>
                                                 </td>
@@ -631,10 +633,10 @@ export default function DebtsIndex({
                                                     <span
                                                         className={`font-black ${
                                                             isPaid
-                                                                ? 'text-slate-400 line-through'
+                                                                ? 'text-slate-400 line-through dark:text-slate-500'
                                                                 : isDebt
-                                                                  ? 'text-rose-700'
-                                                                  : 'text-brand-700'
+                                                                  ? 'text-rose-700 dark:text-rose-400'
+                                                                  : 'text-brand-700 dark:text-brand-400'
                                                         }`}
                                                     >
                                                         {maskAmount(
@@ -651,11 +653,11 @@ export default function DebtsIndex({
                                                     <span
                                                         className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-bold ${
                                                             d.status === 'paid'
-                                                                ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
+                                                                ? 'border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-400'
                                                                 : d.status ===
                                                                     'partially_paid'
-                                                                  ? 'border-amber-200 bg-amber-50 text-amber-700'
-                                                                  : 'border-rose-200 bg-rose-50 text-rose-700'
+                                                                  ? 'border-amber-200 bg-amber-50 text-amber-700 dark:border-amber-500/30 dark:bg-amber-500/15 dark:text-amber-300'
+                                                                  : 'border-rose-200 bg-rose-50 text-rose-700 dark:border-rose-500/30 dark:bg-rose-500/15 dark:text-rose-400'
                                                         }`}
                                                     >
                                                         {d.status === 'paid'
@@ -676,7 +678,7 @@ export default function DebtsIndex({
                                                                         d,
                                                                     )
                                                                 }
-                                                                className="rounded-lg border border-brand-200 bg-brand-50 px-2.5 py-1 text-xs font-semibold text-brand-700 transition-colors hover:bg-brand-100"
+                                                                className="rounded-lg border border-brand-200 bg-brand-50 px-2.5 py-1 text-xs font-semibold text-brand-700 transition-colors hover:bg-brand-100 dark:border-brand-500/35 dark:bg-brand-500/15 dark:text-brand-300 dark:hover:bg-brand-500/25"
                                                             >
                                                                 {isDebt
                                                                     ? 'Bayar'
@@ -688,7 +690,7 @@ export default function DebtsIndex({
                                                             onClick={() =>
                                                                 openEditModal(d)
                                                             }
-                                                            className="rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-brand-50 hover:text-brand-600"
+                                                            className="rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-brand-50 hover:text-brand-600 dark:text-slate-500 dark:hover:bg-brand-500/15 dark:hover:text-brand-400"
                                                             title="Edit Catatan"
                                                         >
                                                             <Pencil className="h-4 w-4" />
@@ -700,7 +702,7 @@ export default function DebtsIndex({
                                                                     d,
                                                                 )
                                                             }
-                                                            className="rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-rose-50 hover:text-rose-600"
+                                                            className="rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-rose-50 hover:text-rose-600 dark:text-slate-500 dark:hover:bg-rose-500/15 dark:hover:text-rose-400"
                                                             title="Hapus Catatan"
                                                         >
                                                             <Trash2 className="h-4 w-4" />
@@ -735,7 +737,7 @@ export default function DebtsIndex({
             >
                 <form onSubmit={handleSubmit} className="space-y-4 p-5 sm:p-6">
                     <div>
-                        <label className="mb-1.5 block text-xs font-semibold text-slate-700">
+                        <label className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
                             Jenis Catatan
                         </label>
                         <div className="grid grid-cols-2 gap-2">
@@ -744,8 +746,8 @@ export default function DebtsIndex({
                                 onClick={() => setData('type', 'debt')}
                                 className={`rounded-xl border px-3 py-2.5 text-xs font-bold transition-all ${
                                     data.type === 'debt'
-                                        ? 'border-rose-300 bg-rose-50 text-rose-700 ring-1 ring-rose-300'
-                                        : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
+                                        ? 'border-rose-300 bg-rose-50 text-rose-700 ring-1 ring-rose-300 dark:border-rose-500/60 dark:bg-rose-500/15 dark:text-rose-300 dark:ring-rose-500/40'
+                                        : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50 dark:border-dark-border dark:bg-dark-elevated dark:text-slate-300 dark:hover:bg-dark-hover'
                                 }`}
                             >
                                 Hutang (Saya Pinjam)
@@ -755,8 +757,8 @@ export default function DebtsIndex({
                                 onClick={() => setData('type', 'receivable')}
                                 className={`rounded-xl border px-3 py-2.5 text-xs font-bold transition-all ${
                                     data.type === 'receivable'
-                                        ? 'border-brand-300 bg-brand-50 text-brand-700 ring-1 ring-brand-300'
-                                        : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
+                                        ? 'border-brand-300 bg-brand-50 text-brand-700 ring-1 ring-brand-300 dark:border-brand-500/60 dark:bg-brand-500/15 dark:text-brand-300 dark:ring-brand-500/40'
+                                        : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50 dark:border-dark-border dark:bg-dark-elevated dark:text-slate-300 dark:hover:bg-dark-hover'
                                 }`}
                             >
                                 Piutang (Orang Pinjam)
@@ -765,7 +767,7 @@ export default function DebtsIndex({
                     </div>
 
                     <div>
-                        <label className="mb-1.5 block text-xs font-semibold text-slate-700">
+                        <label className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
                             {data.type === 'debt'
                                 ? 'Nama Pemberi Pinjaman'
                                 : 'Nama Peminjam'}
@@ -782,10 +784,10 @@ export default function DebtsIndex({
                             onChange={(e) =>
                                 setData('person_name', e.target.value)
                             }
-                            className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-brand-600 focus:outline-none"
+                            className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-brand-600 focus:outline-none dark:border-dark-border-strong dark:bg-dark-elevated dark:text-slate-100 dark:placeholder-slate-500 dark:focus:border-brand-500"
                         />
                         {errors.person_name && (
-                            <p className="mt-1 text-xs text-rose-600">
+                            <p className="mt-1 text-xs text-rose-600 dark:text-rose-400">
                                 {errors.person_name}
                             </p>
                         )}
@@ -808,7 +810,7 @@ export default function DebtsIndex({
 
                     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                         <div>
-                            <label className="mb-1.5 block text-xs font-semibold text-slate-700">
+                            <label className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
                                 Jatuh Tempo (Opsional)
                             </label>
                             <input
@@ -817,11 +819,11 @@ export default function DebtsIndex({
                                 onChange={(e) =>
                                     setData('due_date', e.target.value)
                                 }
-                                className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-brand-600 focus:outline-none"
+                                className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-brand-600 focus:outline-none dark:border-dark-border-strong dark:bg-dark-elevated dark:text-slate-100 dark:focus:border-brand-500"
                             />
                         </div>
                         <div>
-                            <label className="mb-1.5 block text-xs font-semibold text-slate-700">
+                            <label className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
                                 Keterangan (Opsional)
                             </label>
                             <input
@@ -831,7 +833,7 @@ export default function DebtsIndex({
                                 onChange={(e) =>
                                     setData('notes', e.target.value)
                                 }
-                                className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-brand-600 focus:outline-none"
+                                className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-brand-600 focus:outline-none dark:border-dark-border-strong dark:bg-dark-elevated dark:text-slate-100 dark:placeholder-slate-500 dark:focus:border-brand-500"
                             />
                         </div>
                     </div>

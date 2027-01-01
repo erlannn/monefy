@@ -248,13 +248,13 @@ export default function TransactionsIndex({
             >
                 <div className="space-y-4 p-5 sm:p-6">
                     <div>
-                        <label className="mb-1.5 block text-xs font-semibold text-slate-700">
+                        <label className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
                             Kantong / Rekening
                         </label>
                         <select
                             value={accountId}
                             onChange={(e) => setAccountId(e.target.value)}
-                            className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-800 focus:border-brand-600 focus:outline-none"
+                            className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-800 focus:border-brand-600 focus:outline-none dark:border-dark-border-strong dark:bg-dark-elevated dark:text-slate-100 dark:focus:border-brand-500"
                         >
                             <option value="">Semua Kantong</option>
                             {accounts.map((acc) => (
@@ -266,13 +266,13 @@ export default function TransactionsIndex({
                     </div>
 
                     <div>
-                        <label className="mb-1.5 block text-xs font-semibold text-slate-700">
+                        <label className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
                             Kategori
                         </label>
                         <select
                             value={categoryId}
                             onChange={(e) => setCategoryId(e.target.value)}
-                            className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-800 focus:border-brand-600 focus:outline-none"
+                            className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-800 focus:border-brand-600 focus:outline-none dark:border-dark-border-strong dark:bg-dark-elevated dark:text-slate-100 dark:focus:border-brand-500"
                         >
                             <option value="">Semua Kategori</option>
                             {categories.map((cat) => (
@@ -287,25 +287,25 @@ export default function TransactionsIndex({
 
                     <div className="grid grid-cols-2 gap-3">
                         <div>
-                            <label className="mb-1.5 block text-xs font-semibold text-slate-700">
+                            <label className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
                                 Dari Tanggal
                             </label>
                             <input
                                 type="date"
                                 value={startDate}
                                 onChange={(e) => setStartDate(e.target.value)}
-                                className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-xs text-slate-800 focus:border-brand-600 focus:outline-none sm:text-sm"
+                                className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-xs text-slate-800 focus:border-brand-600 focus:outline-none sm:text-sm dark:border-dark-border-strong dark:bg-dark-elevated dark:text-slate-100 dark:focus:border-brand-500"
                             />
                         </div>
                         <div>
-                            <label className="mb-1.5 block text-xs font-semibold text-slate-700">
+                            <label className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
                                 Sampai Tanggal
                             </label>
                             <input
                                 type="date"
                                 value={endDate}
                                 onChange={(e) => setEndDate(e.target.value)}
-                                className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-xs text-slate-800 focus:border-brand-600 focus:outline-none sm:text-sm"
+                                className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-xs text-slate-800 focus:border-brand-600 focus:outline-none sm:text-sm dark:border-dark-border-strong dark:bg-dark-elevated dark:text-slate-100 dark:focus:border-brand-500"
                             />
                         </div>
                     </div>
@@ -314,7 +314,7 @@ export default function TransactionsIndex({
                         <button
                             type="button"
                             onClick={resetAllFilters}
-                            className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-xs font-bold text-slate-700 hover:bg-slate-50 sm:text-sm"
+                            className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-xs font-bold text-slate-700 hover:bg-slate-50 sm:text-sm dark:border-dark-border dark:bg-dark-elevated dark:text-slate-200 dark:hover:bg-dark-hover"
                         >
                             Reset Filter
                         </button>
@@ -340,10 +340,10 @@ export default function TransactionsIndex({
             {/* Header */}
             <div className="mb-4 flex items-center justify-between gap-3">
                 <div>
-                    <h1 className="text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">
+                    <h1 className="text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl dark:text-slate-100">
                         Transaksi
                     </h1>
-                    <p className="mt-0.5 text-xs text-slate-500">
+                    <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
                         {transactions.total} catatan ditemukan
                     </p>
                 </div>
@@ -360,31 +360,31 @@ export default function TransactionsIndex({
             {/* Compact Cashflow Summary Strip */}
             {summary && (
                 <div className="mb-4 grid grid-cols-3 gap-2 sm:gap-3">
-                    <div className="rounded-2xl border border-emerald-200 bg-white p-3 shadow-2xs">
-                        <span className="block text-[10px] font-bold text-emerald-700 uppercase sm:text-xs">
+                    <div className="rounded-2xl border border-emerald-200 bg-white p-3 shadow-2xs dark:border-emerald-500/30 dark:bg-dark-card dark:shadow-none">
+                        <span className="block text-[10px] font-bold text-emerald-700 uppercase sm:text-xs dark:text-emerald-400">
                             Masuk
                         </span>
-                        <span className="mt-0.5 block truncate text-xs font-black text-emerald-700 tabular-nums sm:text-base">
+                        <span className="mt-0.5 block truncate text-xs font-black text-emerald-700 tabular-nums sm:text-base dark:text-emerald-400">
                             {maskAmount(formatCompactRupiah(summary.income))}
                         </span>
                     </div>
-                    <div className="rounded-2xl border border-rose-200 bg-white p-3 shadow-2xs">
-                        <span className="block text-[10px] font-bold text-rose-700 uppercase sm:text-xs">
+                    <div className="rounded-2xl border border-rose-200 bg-white p-3 shadow-2xs dark:border-rose-500/30 dark:bg-dark-card dark:shadow-none">
+                        <span className="block text-[10px] font-bold text-rose-700 uppercase sm:text-xs dark:text-rose-400">
                             Keluar
                         </span>
-                        <span className="mt-0.5 block truncate text-xs font-black text-rose-700 tabular-nums sm:text-base">
+                        <span className="mt-0.5 block truncate text-xs font-black text-rose-700 tabular-nums sm:text-base dark:text-rose-400">
                             {maskAmount(formatCompactRupiah(summary.expense))}
                         </span>
                     </div>
-                    <div className="rounded-2xl border border-slate-200 bg-white p-3 shadow-2xs">
-                        <span className="block text-[10px] font-bold text-slate-500 uppercase sm:text-xs">
+                    <div className="rounded-2xl border border-slate-200 bg-white p-3 shadow-2xs dark:border-dark-border dark:bg-dark-card dark:shadow-none">
+                        <span className="block text-[10px] font-bold text-slate-500 uppercase sm:text-xs dark:text-slate-400">
                             Selisih
                         </span>
                         <span
                             className={`mt-0.5 block truncate text-xs font-black tabular-nums sm:text-base ${
                                 summary.net >= 0
-                                    ? 'text-brand-700'
-                                    : 'text-rose-700'
+                                    ? 'text-brand-700 dark:text-brand-400'
+                                    : 'text-rose-700 dark:text-rose-400'
                             }`}
                         >
                             {maskAmount(
@@ -399,13 +399,13 @@ export default function TransactionsIndex({
             <div className="mb-4 space-y-3">
                 <div className="flex gap-2">
                     <div className="relative flex-1">
-                        <Search className="absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                        <Search className="absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400 dark:text-slate-500" />
                         <input
                             type="text"
                             placeholder="Cari catatan, kategori, kantong..."
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
-                            className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pr-9 pl-10 text-xs text-slate-900 placeholder-slate-400 shadow-2xs focus:border-brand-600 focus:outline-none sm:text-sm"
+                            className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pr-9 pl-10 text-xs text-slate-900 placeholder-slate-400 shadow-2xs focus:border-brand-600 focus:outline-none sm:text-sm dark:border-dark-border dark:bg-dark-card dark:text-slate-100 dark:placeholder-slate-500 dark:shadow-none dark:focus:border-brand-500"
                         />
                         {search && (
                             <button
@@ -415,7 +415,7 @@ export default function TransactionsIndex({
                                     navigateWithFilters({ search: '' });
                                 }}
                                 aria-label="Hapus pencarian"
-                                className="absolute top-1/2 right-2.5 -translate-y-1/2 rounded-lg p-1 text-slate-400 hover:text-slate-600"
+                                className="absolute top-1/2 right-2.5 -translate-y-1/2 rounded-lg p-1 text-slate-400 hover:text-slate-600 dark:text-slate-500 dark:hover:text-slate-200"
                             >
                                 <X className="h-3.5 w-3.5" />
                             </button>
@@ -427,8 +427,8 @@ export default function TransactionsIndex({
                         onClick={() => setIsFilterOpen(true)}
                         className={`flex shrink-0 items-center gap-1.5 rounded-xl border px-3.5 py-2.5 text-xs font-bold transition-colors ${
                             activeAdvancedCount > 0
-                                ? 'border-brand-300 bg-brand-50 text-brand-700'
-                                : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                                ? 'border-brand-300 bg-brand-50 text-brand-700 dark:border-brand-500/40 dark:bg-brand-500/15 dark:text-brand-300'
+                                : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-dark-border dark:bg-dark-card dark:text-slate-200 dark:hover:bg-dark-elevated'
                         }`}
                     >
                         <SlidersHorizontal className="h-4 w-4" />
@@ -454,8 +454,8 @@ export default function TransactionsIndex({
                                 }
                                 className={`shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-bold transition-all ${
                                     active
-                                        ? 'border-slate-900 bg-slate-900 text-white'
-                                        : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-100'
+                                        ? 'border-slate-900 bg-slate-900 text-white dark:border-brand-500 dark:bg-brand-600 dark:text-white'
+                                        : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-100 dark:border-dark-border dark:bg-dark-card dark:text-slate-300 dark:hover:bg-dark-elevated'
                                 }`}
                             >
                                 {chip.label}
@@ -468,7 +468,7 @@ export default function TransactionsIndex({
                         <button
                             type="button"
                             onClick={resetAllFilters}
-                            className="shrink-0 rounded-full border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-semibold text-rose-600"
+                            className="shrink-0 rounded-full border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-semibold text-rose-600 dark:border-rose-500/35 dark:bg-rose-500/15 dark:text-rose-400"
                         >
                             Reset
                         </button>
@@ -479,14 +479,14 @@ export default function TransactionsIndex({
             {/* Empty State */}
             {transactions.data.length === 0 ? (
                 <GlassCard
-                    className="bg-white py-14 text-center text-slate-400"
+                    className="py-14 text-center text-slate-400 dark:text-slate-500"
                     hover={false}
                 >
-                    <CreditCard className="mx-auto mb-3 h-11 w-11 text-slate-400 opacity-30" />
-                    <p className="text-sm font-bold text-slate-700">
+                    <CreditCard className="mx-auto mb-3 h-11 w-11 text-slate-400 opacity-30 dark:text-slate-500" />
+                    <p className="text-sm font-bold text-slate-700 dark:text-slate-200">
                         Tidak ada transaksi ditemukan
                     </p>
-                    <p className="mt-1 text-xs text-slate-500">
+                    <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
                         Ubah filter pencarian atau tekan tombol + untuk mencatat
                         transaksi baru.
                     </p>
@@ -498,15 +498,15 @@ export default function TransactionsIndex({
                         {groupedByDate.map((group) => (
                             <div key={group.date} className="space-y-2">
                                 <div className="flex items-center justify-between px-1">
-                                    <span className="text-xs font-bold tracking-wider text-slate-500 uppercase">
+                                    <span className="text-xs font-bold tracking-wider text-slate-500 uppercase dark:text-slate-400">
                                         {group.label}
                                     </span>
                                     {group.net !== 0 && (
                                         <span
                                             className={`text-[11px] font-bold tabular-nums ${
                                                 group.net > 0
-                                                    ? 'text-emerald-700'
-                                                    : 'text-rose-700'
+                                                    ? 'text-emerald-700 dark:text-emerald-400'
+                                                    : 'text-rose-700 dark:text-rose-400'
                                             }`}
                                         >
                                             {maskAmount(
@@ -516,7 +516,7 @@ export default function TransactionsIndex({
                                     )}
                                 </div>
 
-                                <div className="divide-y divide-slate-100 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xs">
+                                <div className="divide-y divide-slate-100 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xs dark:divide-dark-border dark:border-dark-border dark:bg-dark-card dark:shadow-none">
                                     {group.items.map((tx) => {
                                         const isIncome = tx.type === 'income';
                                         const isTransfer =
@@ -540,10 +540,10 @@ export default function TransactionsIndex({
                                                     <div
                                                         className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${
                                                             isIncome
-                                                                ? 'bg-emerald-100 text-emerald-700'
+                                                                ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-400'
                                                                 : isTransfer
-                                                                  ? 'bg-brand-100 text-brand-700'
-                                                                  : 'bg-rose-100 text-rose-700'
+                                                                  ? 'bg-brand-100 text-brand-700 dark:bg-brand-500/15 dark:text-brand-400'
+                                                                  : 'bg-rose-100 text-rose-700 dark:bg-rose-500/15 dark:text-rose-400'
                                                         }`}
                                                     >
                                                         {tx.category ? (
@@ -564,7 +564,7 @@ export default function TransactionsIndex({
                                                     </div>
 
                                                     <div className="min-w-0 flex-1">
-                                                        <p className="truncate text-xs font-bold text-slate-900">
+                                                        <p className="truncate text-xs font-bold text-slate-900 dark:text-slate-100">
                                                             {tx.notes ||
                                                                 (isTransfer
                                                                     ? 'Transfer Kantong'
@@ -573,7 +573,7 @@ export default function TransactionsIndex({
                                                                           ?.name ||
                                                                       'Transaksi')}
                                                         </p>
-                                                        <p className="mt-0.5 truncate text-[11px] text-slate-500">
+                                                        <p className="mt-0.5 truncate text-[11px] text-slate-500 dark:text-slate-400">
                                                             {tx.category?.name
                                                                 ? `${tx.category.name} • `
                                                                 : ''}
@@ -589,10 +589,10 @@ export default function TransactionsIndex({
                                                     <span
                                                         className={`text-xs font-black tabular-nums ${
                                                             isIncome
-                                                                ? 'text-emerald-700'
+                                                                ? 'text-emerald-700 dark:text-emerald-400'
                                                                 : isTransfer
-                                                                  ? 'text-brand-700'
-                                                                  : 'text-rose-700'
+                                                                  ? 'text-brand-700 dark:text-brand-400'
+                                                                  : 'text-rose-700 dark:text-rose-400'
                                                         }`}
                                                     >
                                                         {maskAmount(
@@ -605,7 +605,7 @@ export default function TransactionsIndex({
                                                             setDeleteTarget(tx)
                                                         }
                                                         aria-label="Hapus transaksi"
-                                                        className="-mr-1 rounded-lg p-2 text-slate-400 hover:text-rose-600"
+                                                        className="-mr-1 rounded-lg p-2 text-slate-400 hover:text-rose-600 dark:text-slate-500 dark:hover:text-rose-400"
                                                     >
                                                         <Trash2 className="h-4 w-4" />
                                                     </button>
@@ -620,12 +620,12 @@ export default function TransactionsIndex({
 
                     {/* DESKTOP TABLE */}
                     <GlassCard
-                        className="hidden overflow-hidden bg-white p-0 md:block"
+                        className="hidden overflow-hidden p-0 md:block"
                         hover={false}
                     >
                         <div className="overflow-x-auto">
                             <table className="w-full text-left text-xs">
-                                <thead className="border-b border-slate-200 bg-slate-50 text-[11px] font-bold tracking-wider text-slate-500 uppercase">
+                                <thead className="border-b border-slate-200 bg-slate-50 text-[11px] font-bold tracking-wider text-slate-500 uppercase dark:border-dark-border dark:bg-dark-elevated/60 dark:text-slate-400">
                                     <tr>
                                         <th className="px-5 py-3.5">
                                             Tipe & Catatan
@@ -643,7 +643,7 @@ export default function TransactionsIndex({
                                         </th>
                                     </tr>
                                 </thead>
-                                <tbody className="divide-y divide-slate-100 text-slate-700">
+                                <tbody className="divide-y divide-slate-100 text-slate-700 dark:divide-dark-border dark:text-slate-300">
                                     {transactions.data.map((tx) => {
                                         const isIncome = tx.type === 'income';
                                         const isTransfer =
@@ -655,17 +655,17 @@ export default function TransactionsIndex({
                                         return (
                                             <tr
                                                 key={tx.id}
-                                                className="transition-colors hover:bg-slate-50"
+                                                className="transition-colors hover:bg-slate-50 dark:hover:bg-dark-elevated/40"
                                             >
                                                 <td className="px-5 py-3.5">
                                                     <div className="flex items-center gap-3">
                                                         <div
                                                             className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl ${
                                                                 isIncome
-                                                                    ? 'bg-emerald-100 text-emerald-700'
+                                                                    ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-400'
                                                                     : isTransfer
-                                                                      ? 'bg-brand-100 text-brand-700'
-                                                                      : 'bg-rose-100 text-rose-700'
+                                                                      ? 'bg-brand-100 text-brand-700 dark:bg-brand-500/15 dark:text-brand-400'
+                                                                      : 'bg-rose-100 text-rose-700 dark:bg-rose-500/15 dark:text-rose-400'
                                                             }`}
                                                         >
                                                             {isIncome ? (
@@ -677,7 +677,7 @@ export default function TransactionsIndex({
                                                             )}
                                                         </div>
                                                         <div>
-                                                            <span className="block font-bold text-slate-900">
+                                                            <span className="block font-bold text-slate-900 dark:text-slate-100">
                                                                 {tx.notes ||
                                                                     (isTransfer
                                                                         ? 'Transfer Dana'
@@ -686,7 +686,7 @@ export default function TransactionsIndex({
                                                                               ?.name ||
                                                                           'Tanpa Catatan')}
                                                             </span>
-                                                            <span className="font-mono text-[10px] tracking-wider text-slate-400 uppercase">
+                                                            <span className="font-mono text-[10px] tracking-wider text-slate-400 uppercase dark:text-slate-500">
                                                                 {tx.type}
                                                             </span>
                                                         </div>
@@ -713,17 +713,17 @@ export default function TransactionsIndex({
                                                             {tx.category.name}
                                                         </span>
                                                     ) : (
-                                                        <span className="text-slate-400">
+                                                        <span className="text-slate-400 dark:text-slate-500">
                                                             -
                                                         </span>
                                                     )}
                                                 </td>
-                                                <td className="px-4 py-3.5 font-semibold text-slate-700">
+                                                <td className="px-4 py-3.5 font-semibold text-slate-700 dark:text-slate-200">
                                                     {isTransfer
                                                         ? `${tx.account?.name} → ${destName}`
                                                         : tx.account?.name}
                                                 </td>
-                                                <td className="px-4 py-3.5 text-slate-500">
+                                                <td className="px-4 py-3.5 text-slate-500 dark:text-slate-400">
                                                     {formatDateIndo(
                                                         tx.transaction_date,
                                                     )}
@@ -732,10 +732,10 @@ export default function TransactionsIndex({
                                                     <span
                                                         className={`text-sm font-black tabular-nums ${
                                                             isIncome
-                                                                ? 'text-emerald-700'
+                                                                ? 'text-emerald-700 dark:text-emerald-400'
                                                                 : isTransfer
-                                                                  ? 'text-brand-700'
-                                                                  : 'text-rose-700'
+                                                                  ? 'text-brand-700 dark:text-brand-400'
+                                                                  : 'text-rose-700 dark:text-rose-400'
                                                         }`}
                                                     >
                                                         {maskAmount(
@@ -750,7 +750,7 @@ export default function TransactionsIndex({
                                                             onClick={() =>
                                                                 setEditingTx(tx)
                                                             }
-                                                            className="rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-brand-50 hover:text-brand-600"
+                                                            className="rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-brand-50 hover:text-brand-600 dark:text-slate-500 dark:hover:bg-brand-500/15 dark:hover:text-brand-400"
                                                             title="Edit Transaksi"
                                                         >
                                                             <Pencil className="h-4 w-4" />
@@ -762,7 +762,7 @@ export default function TransactionsIndex({
                                                                     tx,
                                                                 )
                                                             }
-                                                            className="rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-rose-50 hover:text-rose-600"
+                                                            className="rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-rose-50 hover:text-rose-600 dark:text-slate-500 dark:hover:bg-rose-500/15 dark:hover:text-rose-400"
                                                             title="Hapus Transaksi"
                                                         >
                                                             <Trash2 className="h-4 w-4" />
@@ -779,7 +779,7 @@ export default function TransactionsIndex({
 
                     {/* Clean Mobile-Friendly Pagination */}
                     {transactions.last_page > 1 && (
-                        <div className="mt-4 flex items-center justify-between rounded-2xl border border-slate-200 bg-white p-3 text-xs">
+                        <div className="mt-4 flex items-center justify-between rounded-2xl border border-slate-200 bg-white p-3 text-xs dark:border-dark-border dark:bg-dark-card">
                             <button
                                 type="button"
                                 disabled={!transactions.prev_page_url}
@@ -791,13 +791,13 @@ export default function TransactionsIndex({
                                         { preserveState: true },
                                     )
                                 }
-                                className="inline-flex items-center gap-1 rounded-xl border border-slate-200 px-3 py-2 font-bold text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
+                                className="inline-flex items-center gap-1 rounded-xl border border-slate-200 px-3 py-2 font-bold text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40 dark:border-dark-border dark:bg-dark-elevated dark:text-slate-200 dark:hover:bg-dark-hover"
                             >
                                 <ChevronLeft className="h-4 w-4" />
                                 <span>Sebelumnya</span>
                             </button>
 
-                            <span className="font-semibold text-slate-500">
+                            <span className="font-semibold text-slate-500 dark:text-slate-400">
                                 Hal {transactions.current_page} /{' '}
                                 {transactions.last_page}
                             </span>
@@ -813,7 +813,7 @@ export default function TransactionsIndex({
                                         { preserveState: true },
                                     )
                                 }
-                                className="inline-flex items-center gap-1 rounded-xl border border-slate-200 px-3 py-2 font-bold text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
+                                className="inline-flex items-center gap-1 rounded-xl border border-slate-200 px-3 py-2 font-bold text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40 dark:border-dark-border dark:bg-dark-elevated dark:text-slate-200 dark:hover:bg-dark-hover"
                             >
                                 <span>Berikutnya</span>
                                 <ChevronRight className="h-4 w-4" />

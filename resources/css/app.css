@@ -1,5 +1,7 @@
 @import 'tailwindcss';
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @source '../views';
 @source '../js';
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
@@ -21,9 +23,24 @@
     --color-brand-800: #165c75;
     --color-brand-900: #12485c;
     --color-brand-950: #0b2f3d;
+
+    --color-dark-bg: #141518;
+    --color-dark-card: #1d1f24;
+    --color-dark-elevated: #262930;
+    --color-dark-hover: #2f333c;
+    --color-dark-border: #2f333c;
+    --color-dark-border-strong: #3f4550;
 }
 
 @layer base {
+    :root {
+        color-scheme: light;
+    }
+
+    .dark {
+        color-scheme: dark;
+    }
+
     * {
         scroll-behavior: smooth;
         -webkit-tap-highlight-color: transparent;
@@ -50,6 +67,14 @@
 
     ::-webkit-scrollbar-thumb:hover {
         background: rgba(156, 163, 175, 0.6);
+    }
+
+    .dark ::-webkit-scrollbar-thumb {
+        background: rgba(148, 163, 184, 0.25);
+    }
+
+    .dark ::-webkit-scrollbar-thumb:hover {
+        background: rgba(148, 163, 184, 0.45);
     }
 }
 

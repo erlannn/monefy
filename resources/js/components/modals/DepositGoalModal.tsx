@@ -133,14 +133,14 @@ export function DepositGoalModal({
             {goal && (
                 <form onSubmit={handleSubmit} className="space-y-4 p-5 sm:p-6">
                     {/* Mode Switcher */}
-                    <div className="grid grid-cols-2 gap-1 rounded-xl border border-slate-200 bg-slate-100 p-1">
+                    <div className="grid grid-cols-2 gap-1 rounded-xl border border-slate-200 bg-slate-100 p-1 dark:border-dark-border dark:bg-dark-elevated">
                         <button
                             type="button"
                             onClick={() => handleSwitchAction('deposit')}
                             className={`rounded-lg py-2 text-xs font-bold transition-all ${
                                 actionType === 'deposit'
-                                    ? 'bg-white text-brand-700 shadow-sm'
-                                    : 'text-slate-600 hover:text-slate-900'
+                                    ? 'bg-white text-brand-700 shadow-sm dark:bg-dark-card dark:text-brand-400'
+                                    : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
                             }`}
                         >
                             Setor Dana
@@ -151,8 +151,8 @@ export function DepositGoalModal({
                             onClick={() => handleSwitchAction('withdraw')}
                             className={`rounded-lg py-2 text-xs font-bold transition-all disabled:opacity-40 ${
                                 actionType === 'withdraw'
-                                    ? 'bg-white text-amber-700 shadow-sm'
-                                    : 'text-slate-600 hover:text-slate-900'
+                                    ? 'bg-white text-amber-700 shadow-sm dark:bg-dark-card dark:text-amber-400'
+                                    : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
                             }`}
                         >
                             Tarik / Koreksi
@@ -160,20 +160,20 @@ export function DepositGoalModal({
                     </div>
 
                     {/* Goal Progress Box */}
-                    <div className="space-y-1.5 rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs">
-                        <div className="flex justify-between text-slate-500">
+                    <div className="space-y-1.5 rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs dark:border-dark-border dark:bg-dark-elevated/60">
+                        <div className="flex justify-between text-slate-500 dark:text-slate-400">
                             <span>Terkumpul Sekarang:</span>
-                            <span className="font-bold text-slate-900 tabular-nums">
+                            <span className="font-bold text-slate-900 tabular-nums dark:text-slate-100">
                                 {formatRupiah(currentAmount)}
                             </span>
                         </div>
-                        <div className="flex justify-between text-slate-500">
+                        <div className="flex justify-between text-slate-500 dark:text-slate-400">
                             <span>Target Tujuan:</span>
-                            <span className="font-bold text-slate-900 tabular-nums">
+                            <span className="font-bold text-slate-900 tabular-nums dark:text-slate-100">
                                 {formatRupiah(targetAmount)}
                             </span>
                         </div>
-                        <div className="flex justify-between border-t border-slate-200 pt-1.5 font-bold text-brand-700">
+                        <div className="flex justify-between border-t border-slate-200 pt-1.5 font-bold text-brand-700 dark:border-dark-border dark:text-brand-400">
                             <span>Kekurangan Target:</span>
                             <span className="tabular-nums">
                                 {formatRupiah(remaining)}
@@ -197,8 +197,8 @@ export function DepositGoalModal({
                     {/* Optional Wallet Integration */}
                     {accounts.length > 0 && (
                         <div>
-                            <label className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-slate-700">
-                                <Wallet className="h-3.5 w-3.5 text-slate-500" />
+                            <label className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-slate-700 dark:text-slate-300">
+                                <Wallet className="h-3.5 w-3.5 text-slate-500 dark:text-slate-400" />
                                 <span>
                                     {actionType === 'deposit'
                                         ? 'Potong dari Kantong Saldo (Opsional)'
@@ -210,7 +210,7 @@ export function DepositGoalModal({
                                 onChange={(e) =>
                                     setData('account_id', e.target.value)
                                 }
-                                className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-xs text-slate-900 focus:border-brand-600 focus:outline-none sm:text-sm"
+                                className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-xs text-slate-900 focus:border-brand-600 focus:outline-none sm:text-sm dark:border-dark-border-strong dark:bg-dark-elevated dark:text-slate-100 dark:focus:border-brand-500"
                             >
                                 <option value="">
                                     Jangan ubah saldo dompet (Catat progres
@@ -223,7 +223,7 @@ export function DepositGoalModal({
                                     </option>
                                 ))}
                             </select>
-                            <p className="mt-1 text-[11px] text-slate-500">
+                            <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
                                 Jika dipilih, transaksi masuk/keluar otomatis
                                 tercatat dan saldo kantong ikut terbarui.
                             </p>

@@ -195,17 +195,17 @@ export function QuickTransactionModal({
         >
             <div className="p-5 pb-2 sm:p-6">
                 {/* Segmented Tabs */}
-                <div className="grid grid-cols-3 gap-1 rounded-xl border border-slate-200 bg-slate-100 p-1">
+                <div className="grid grid-cols-3 gap-1 rounded-xl border border-slate-200 bg-slate-100 p-1 dark:border-dark-border dark:bg-dark-elevated">
                     <button
                         type="button"
                         onClick={() => handleTabChange('expense')}
                         className={`flex items-center justify-center gap-1.5 rounded-lg py-2.5 text-xs font-bold transition-all ${
                             activeTab === 'expense'
-                                ? 'bg-white text-rose-700 shadow-sm'
-                                : 'text-slate-600 hover:text-slate-900'
+                                ? 'bg-white text-rose-700 shadow-sm dark:bg-dark-card dark:text-rose-400'
+                                : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
                         }`}
                     >
-                        <ArrowDownRight className="h-4 w-4 text-rose-600" />
+                        <ArrowDownRight className="h-4 w-4 text-rose-600 dark:text-rose-400" />
                         <span>Keluar</span>
                     </button>
                     <button
@@ -213,11 +213,11 @@ export function QuickTransactionModal({
                         onClick={() => handleTabChange('income')}
                         className={`flex items-center justify-center gap-1.5 rounded-lg py-2.5 text-xs font-bold transition-all ${
                             activeTab === 'income'
-                                ? 'bg-white text-emerald-700 shadow-sm'
-                                : 'text-slate-600 hover:text-slate-900'
+                                ? 'bg-white text-emerald-700 shadow-sm dark:bg-dark-card dark:text-emerald-400'
+                                : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
                         }`}
                     >
-                        <ArrowUpRight className="h-4 w-4 text-emerald-600" />
+                        <ArrowUpRight className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
                         <span>Masuk</span>
                     </button>
                     <button
@@ -225,11 +225,11 @@ export function QuickTransactionModal({
                         onClick={() => handleTabChange('transfer')}
                         className={`flex items-center justify-center gap-1.5 rounded-lg py-2.5 text-xs font-bold transition-all ${
                             activeTab === 'transfer'
-                                ? 'bg-white text-brand-700 shadow-sm'
-                                : 'text-slate-600 hover:text-slate-900'
+                                ? 'bg-white text-brand-700 shadow-sm dark:bg-dark-card dark:text-brand-400'
+                                : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
                         }`}
                     >
-                        <ArrowLeftRight className="h-4 w-4 text-brand-600" />
+                        <ArrowLeftRight className="h-4 w-4 text-brand-600 dark:text-brand-400" />
                         <span>Transfer</span>
                     </button>
                 </div>
@@ -253,7 +253,7 @@ export function QuickTransactionModal({
                     className={`grid gap-3 ${activeTab === 'transfer' ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-1'}`}
                 >
                     <div>
-                        <label className="mb-1.5 block text-xs font-semibold text-slate-700">
+                        <label className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
                             {activeTab === 'transfer'
                                 ? 'Dari Kantong / Rekening'
                                 : 'Kantong / Rekening'}
@@ -264,7 +264,7 @@ export function QuickTransactionModal({
                             onChange={(e) =>
                                 setData('account_id', e.target.value)
                             }
-                            className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-brand-600 focus:outline-none"
+                            className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-brand-600 focus:outline-none dark:border-dark-border-strong dark:bg-dark-elevated dark:text-slate-100 dark:focus:border-brand-500"
                         >
                             {accounts.length === 0 && (
                                 <option value="">Belum ada dompet</option>
@@ -277,7 +277,7 @@ export function QuickTransactionModal({
                             ))}
                         </select>
                         {errors.account_id && (
-                            <p className="mt-1 text-xs text-rose-600">
+                            <p className="mt-1 text-xs text-rose-600 dark:text-rose-400">
                                 {errors.account_id}
                             </p>
                         )}
@@ -285,7 +285,7 @@ export function QuickTransactionModal({
 
                     {activeTab === 'transfer' && (
                         <div>
-                            <label className="mb-1.5 block text-xs font-semibold text-slate-700">
+                            <label className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
                                 Ke Kantong Tujuan
                             </label>
                             <select
@@ -294,7 +294,7 @@ export function QuickTransactionModal({
                                 onChange={(e) =>
                                     setData('to_account_id', e.target.value)
                                 }
-                                className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-brand-600 focus:outline-none"
+                                className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-brand-600 focus:outline-none dark:border-dark-border-strong dark:bg-dark-elevated dark:text-slate-100 dark:focus:border-brand-500"
                             >
                                 <option value="">Pilih tujuan...</option>
                                 {accounts
@@ -310,7 +310,7 @@ export function QuickTransactionModal({
                                     ))}
                             </select>
                             {errors.to_account_id && (
-                                <p className="mt-1 text-xs text-rose-600">
+                                <p className="mt-1 text-xs text-rose-600 dark:text-rose-400">
                                     {errors.to_account_id}
                                 </p>
                             )}
@@ -321,16 +321,16 @@ export function QuickTransactionModal({
                 {/* Category Selector */}
                 {activeTab !== 'transfer' && (
                     <div>
-                        <label className="mb-1.5 block text-xs font-semibold text-slate-700">
+                        <label className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
                             Kategori
                         </label>
                         {filteredCategories.length === 0 ? (
-                            <p className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs text-slate-500">
+                            <p className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs text-slate-500 dark:border-dark-border dark:bg-dark-elevated/60 dark:text-slate-400">
                                 Belum ada kategori untuk tipe ini. Tambahkan
                                 lewat menu Profil &rarr; Kategori.
                             </p>
                         ) : (
-                            <div className="grid max-h-36 grid-cols-3 gap-2 overflow-y-auto rounded-xl border border-slate-200 bg-slate-50 p-1.5 sm:grid-cols-4">
+                            <div className="grid max-h-36 grid-cols-3 gap-2 overflow-y-auto rounded-xl border border-slate-200 bg-slate-50 p-1.5 sm:grid-cols-4 dark:border-dark-border dark:bg-dark-bg/70">
                                 {filteredCategories.map((cat) => {
                                     const isSelected =
                                         String(data.category_id) ===
@@ -344,8 +344,8 @@ export function QuickTransactionModal({
                                             }
                                             className={`flex flex-col items-center justify-center rounded-xl border p-2 text-center transition-all active:scale-95 ${
                                                 isSelected
-                                                    ? 'border-brand-600 bg-white text-brand-700 shadow-sm ring-1 ring-brand-600'
-                                                    : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-100'
+                                                    ? 'border-brand-600 bg-white text-brand-700 shadow-sm ring-1 ring-brand-600 dark:border-brand-500 dark:bg-brand-500/15 dark:text-brand-300 dark:ring-brand-500'
+                                                    : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-100 dark:border-dark-border dark:bg-dark-card dark:text-slate-300 dark:hover:bg-dark-elevated'
                                             }`}
                                         >
                                             <div
@@ -369,7 +369,7 @@ export function QuickTransactionModal({
                             </div>
                         )}
                         {errors.category_id && (
-                            <p className="mt-1 text-xs text-rose-600">
+                            <p className="mt-1 text-xs text-rose-600 dark:text-rose-400">
                                 {errors.category_id}
                             </p>
                         )}
@@ -379,7 +379,7 @@ export function QuickTransactionModal({
                 {/* Date & Notes */}
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                     <div>
-                        <label className="mb-1.5 block text-xs font-semibold text-slate-700">
+                        <label className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
                             Tanggal
                         </label>
                         <input
@@ -389,16 +389,16 @@ export function QuickTransactionModal({
                             onChange={(e) =>
                                 setData('transaction_date', e.target.value)
                             }
-                            className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-brand-600 focus:outline-none"
+                            className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-brand-600 focus:outline-none dark:border-dark-border-strong dark:bg-dark-elevated dark:text-slate-100 dark:focus:border-brand-500"
                         />
                         {errors.transaction_date && (
-                            <p className="mt-1 text-xs text-rose-600">
+                            <p className="mt-1 text-xs text-rose-600 dark:text-rose-400">
                                 {errors.transaction_date}
                             </p>
                         )}
                     </div>
                     <div>
-                        <label className="mb-1.5 block text-xs font-semibold text-slate-700">
+                        <label className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
                             Catatan (Opsional)
                         </label>
                         <input
@@ -406,7 +406,7 @@ export function QuickTransactionModal({
                             placeholder="Misal: Makan siang, Gaji"
                             value={data.notes}
                             onChange={(e) => setData('notes', e.target.value)}
-                            className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-brand-600 focus:outline-none"
+                            className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-brand-600 focus:outline-none dark:border-dark-border-strong dark:bg-dark-elevated dark:text-slate-100 dark:placeholder-slate-500 dark:focus:border-brand-500"
                         />
                     </div>
                 </div>

@@ -16,6 +16,8 @@ import {
     User,
     ChevronRight,
     Wrench,
+    Moon,
+    Sun,
 } from 'lucide-react';
 import { dashboard } from '@/routes';
 import { index as transactionsIndex } from '@/routes/transactions';
@@ -27,10 +29,12 @@ import { destroy as logoutAction } from '@/actions/App/Http/Controllers/Auth/Log
 import { ToastAlert } from '@/components/ui/ToastAlert';
 import { BottomSheetModal } from '@/components/ui/BottomSheetModal';
 import { ConfirmSheet } from '@/components/ui/ConfirmSheet';
+import { ThemeToggle } from '@/components/ui/ThemeToggle';
 import { QuickTransactionModal } from '@/components/modals/QuickTransactionModal';
 import { WalletManagerModal } from '@/components/modals/WalletManagerModal';
 import { CategoryManagerModal } from '@/components/modals/CategoryManagerModal';
 import { hidePrivacyMode, usePrivacyMode } from '@/hooks/usePrivacyMode';
+import { useTheme } from '@/hooks/useTheme';
 import type { AccountItem, CategoryItem } from '@/types/finance';
 import type { Auth } from '@/types/auth';
 
@@ -69,6 +73,7 @@ export default function AppLayout({
     const [isLogoutConfirmOpen, setIsLogoutConfirmOpen] = useState(false);
 
     const { isHidden, togglePrivacy } = usePrivacyMode();
+    const { isDark } = useTheme();
 
     useEffect(() => {
         const handleKeyDown = (e: KeyboardEvent) => {
@@ -116,7 +121,7 @@ export default function AppLayout({
         : 'U';
 
     return (
-        <div className="flex min-h-screen flex-col bg-white text-slate-800 antialiased selection:bg-brand-600 selection:text-white md:flex-row">
+        <div className="flex min-h-screen flex-col bg-white text-slate-800 antialiased selection:bg-brand-600 selection:text-white md:flex-row dark:bg-dark-bg dark:text-slate-100">
             <ToastAlert />
 
             {/* Modals */}
@@ -159,22 +164,22 @@ export default function AppLayout({
                 maxWidthClass="sm:max-w-md"
             >
                 <div className="space-y-4 p-5">
-                    <div className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-slate-50 p-3.5">
+                    <div className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-slate-50 p-3.5 dark:border-dark-border dark:bg-dark-elevated">
                         <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-600 text-base font-bold text-white">
                             {userInitial}
                         </div>
                         <div className="min-w-0 flex-1">
-                            <p className="truncate text-sm font-bold text-slate-900">
+                            <p className="truncate text-sm font-bold text-slate-900 dark:text-slate-100">
                                 {auth?.user?.name || 'Pengguna'}
                             </p>
-                            <p className="truncate text-xs text-slate-500">
+                            <p className="truncate text-xs text-slate-500 dark:text-slate-400">
                                 {auth?.user?.email}
                             </p>
                         </div>
                     </div>
 
                     <div className="space-y-2">
-                        <p className="px-1 text-[11px] font-bold tracking-wider text-slate-400 uppercase">
+                        <p className="px-1 text-[11px] font-bold tracking-wider text-slate-400 uppercase dark:text-slate-500">
                             Pengelolaan Keuangan
                         </p>
 
@@ -184,22 +189,22 @@ export default function AppLayout({
                                 setIsMenuOpen(false);
                                 setIsWalletModalOpen(true);
                             }}
-                            className="flex w-full items-center justify-between rounded-2xl border border-slate-200 bg-white p-3.5 transition-all hover:bg-slate-50 active:scale-[0.99]"
+                            className="flex w-full items-center justify-between rounded-2xl border border-slate-200 bg-white p-3.5 transition-all hover:bg-slate-50 active:scale-[0.99] dark:border-dark-border dark:bg-dark-elevated/60 dark:hover:bg-dark-elevated"
                         >
                             <div className="flex items-center gap-3">
-                                <div className="rounded-xl bg-brand-50 p-2 text-brand-600">
+                                <div className="rounded-xl bg-brand-50 p-2 text-brand-600 dark:bg-brand-500/15 dark:text-brand-400">
                                     <Wallet className="h-4 w-4" />
                                 </div>
                                 <div className="text-left">
-                                    <p className="text-sm font-bold text-slate-900">
+                                    <p className="text-sm font-bold text-slate-900 dark:text-slate-100">
                                         Kantong & Saldo
                                     </p>
-                                    <p className="text-[11px] text-slate-500">
+                                    <p className="text-[11px] text-slate-500 dark:text-slate-400">
                                         {accounts.length} dompet/rekening aktif
                                     </p>
                                 </div>
                             </div>
-                            <ChevronRight className="h-4 w-4 text-slate-400" />
+                            <ChevronRight className="h-4 w-4 text-slate-400 dark:text-slate-500" />
                         </button>
 
                         <button
@@ -208,44 +213,78 @@ export default function AppLayout({
                                 setIsMenuOpen(false);
                                 setIsCategoryModalOpen(true);
                             }}
-                            className="flex w-full items-center justify-between rounded-2xl border border-slate-200 bg-white p-3.5 transition-all hover:bg-slate-50 active:scale-[0.99]"
+                            className="flex w-full items-center justify-between rounded-2xl border border-slate-200 bg-white p-3.5 transition-all hover:bg-slate-50 active:scale-[0.99] dark:border-dark-border dark:bg-dark-elevated/60 dark:hover:bg-dark-elevated"
                         >
                             <div className="flex items-center gap-3">
-                                <div className="rounded-xl bg-emerald-50 p-2 text-emerald-600">
+                                <div className="rounded-xl bg-emerald-50 p-2 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-400">
                                     <Tag className="h-4 w-4" />
                                 </div>
                                 <div className="text-left">
-                                    <p className="text-sm font-bold text-slate-900">
+                                    <p className="text-sm font-bold text-slate-900 dark:text-slate-100">
                                         Kategori Transaksi
                                     </p>
-                                    <p className="text-[11px] text-slate-500">
+                                    <p className="text-[11px] text-slate-500 dark:text-slate-400">
                                         {categories.length} kategori tersedia
                                     </p>
                                 </div>
                             </div>
-                            <ChevronRight className="h-4 w-4 text-slate-400" />
+                            <ChevronRight className="h-4 w-4 text-slate-400 dark:text-slate-500" />
                         </button>
 
                         <Link
                             href={budgetsIndex.url()}
                             onClick={() => setIsMenuOpen(false)}
-                            className="flex w-full items-center justify-between rounded-2xl border border-slate-200 bg-white p-3.5 transition-all hover:bg-slate-50 active:scale-[0.99]"
+                            className="flex w-full items-center justify-between rounded-2xl border border-slate-200 bg-white p-3.5 transition-all hover:bg-slate-50 active:scale-[0.99] dark:border-dark-border dark:bg-dark-elevated/60 dark:hover:bg-dark-elevated"
                         >
                             <div className="flex items-center gap-3">
-                                <div className="rounded-xl bg-amber-50 p-2 text-amber-600">
+                                <div className="rounded-xl bg-amber-50 p-2 text-amber-600 dark:bg-amber-500/15 dark:text-amber-400">
                                     <PieChart className="h-4 w-4" />
                                 </div>
                                 <div className="text-left">
-                                    <p className="text-sm font-bold text-slate-900">
+                                    <p className="text-sm font-bold text-slate-900 dark:text-slate-100">
                                         Anggaran Bulanan
                                     </p>
-                                    <p className="text-[11px] text-slate-500">
+                                    <p className="text-[11px] text-slate-500 dark:text-slate-400">
                                         Opsional: batas pengeluaran per kategori
                                     </p>
                                 </div>
                             </div>
-                            <ChevronRight className="h-4 w-4 text-slate-400" />
+                            <ChevronRight className="h-4 w-4 text-slate-400 dark:text-slate-500" />
                         </Link>
+                    </div>
+
+                    <div className="space-y-2">
+                        <p className="px-1 text-[11px] font-bold tracking-wider text-slate-400 uppercase dark:text-slate-500">
+                            Tampilan
+                        </p>
+                        <div className="space-y-3 rounded-2xl border border-slate-200 bg-white p-3.5 dark:border-dark-border dark:bg-dark-elevated/60">
+                            <div className="flex items-center gap-3">
+                                <div
+                                    className={`rounded-xl p-2 ${
+                                        isDark
+                                            ? 'bg-brand-50 text-brand-600 dark:bg-brand-500/15 dark:text-brand-400'
+                                            : 'bg-amber-50 text-amber-600'
+                                    }`}
+                                >
+                                    {isDark ? (
+                                        <Moon className="h-4 w-4" />
+                                    ) : (
+                                        <Sun className="h-4 w-4" />
+                                    )}
+                                </div>
+                                <div className="min-w-0 flex-1 text-left">
+                                    <p className="text-sm font-bold text-slate-900 dark:text-slate-100">
+                                        Tema Aplikasi
+                                    </p>
+                                    <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                                        {isDark
+                                            ? 'Mode Gelap aktif (default)'
+                                            : 'Mode Terang aktif'}
+                                    </p>
+                                </div>
+                            </div>
+                            <ThemeToggle fullWidth />
+                        </div>
                     </div>
 
                     <button
@@ -254,7 +293,7 @@ export default function AppLayout({
                             setIsMenuOpen(false);
                             setIsLogoutConfirmOpen(true);
                         }}
-                        className="flex w-full items-center justify-center gap-2 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-bold text-rose-700 transition-colors hover:bg-rose-100"
+                        className="flex w-full items-center justify-center gap-2 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-bold text-rose-700 transition-colors hover:bg-rose-100 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-400 dark:hover:bg-rose-500/20"
                     >
                         <LogOut className="h-4 w-4" />
                         <span>Keluar Akun</span>
@@ -263,17 +302,17 @@ export default function AppLayout({
             </BottomSheetModal>
 
             {/* Desktop Sidebar */}
-            <aside className="sticky top-0 z-30 hidden h-screen w-64 shrink-0 flex-col border-r border-slate-200 bg-white p-5 shadow-sm md:flex lg:w-72">
+            <aside className="sticky top-0 z-30 hidden h-screen w-64 shrink-0 flex-col border-r border-slate-200 bg-white p-5 shadow-sm md:flex lg:w-72 dark:border-dark-border dark:bg-dark-card dark:shadow-none">
                 <div className="mb-6 flex items-center gap-3 px-2 py-3">
                     <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-600 text-white shadow-sm">
                         <img src="L.jpg" alt="Logo L" className="rounded-xl" />
                     </div>
                     <div>
-                        <span className="text-xl font-bold tracking-tight text-slate-900">
+                        <span className="text-xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
                             Monefy
                         </span>
-                        <span className="block text-[11px] font-semibold tracking-wider text-brand-600 uppercase">
-                            Personal Finance
+                        <span className="block text-[11px] font-semibold tracking-wider text-brand-600 uppercase dark:text-brand-400">
+                            Your Personal Finance
                         </span>
                     </div>
                 </div>
@@ -295,7 +334,7 @@ export default function AppLayout({
                 </button>
 
                 <nav className="flex-1 space-y-1 overflow-y-auto">
-                    <p className="mb-2 px-3 text-[11px] font-bold tracking-wider text-slate-400 uppercase">
+                    <p className="mb-2 px-3 text-[11px] font-bold tracking-wider text-slate-400 uppercase dark:text-slate-500">
                         Menu Utama
                     </p>
                     {coreNavItems.map((item) => {
@@ -313,12 +352,12 @@ export default function AppLayout({
                                 }}
                                 className={`flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-all ${
                                     active
-                                        ? 'border-l-4 border-brand-600 bg-brand-50 font-semibold text-brand-700'
-                                        : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                                        ? 'border-l-4 border-brand-600 bg-brand-50 font-semibold text-brand-700 dark:border-brand-400 dark:bg-brand-500/15 dark:text-brand-300'
+                                        : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-dark-elevated dark:hover:text-slate-100'
                                 }`}
                             >
                                 <Icon
-                                    className={`h-5 w-5 ${active ? 'text-brand-600' : 'text-slate-400'}`}
+                                    className={`h-5 w-5 ${active ? 'text-brand-600 dark:text-brand-400' : 'text-slate-400 dark:text-slate-500'}`}
                                 />
                                 <span>{item.label}</span>
                             </Link>
@@ -326,23 +365,23 @@ export default function AppLayout({
                     })}
 
                     <div className="pt-5">
-                        <p className="mb-2 px-3 text-[11px] font-bold tracking-wider text-slate-400 uppercase">
+                        <p className="mb-2 px-3 text-[11px] font-bold tracking-wider text-slate-400 uppercase dark:text-slate-500">
                             Pengaturan
                         </p>
                         <button
                             type="button"
                             onClick={() => setIsWalletModalOpen(true)}
-                            className="flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-600 transition-all hover:bg-slate-100 hover:text-slate-900"
+                            className="flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-600 transition-all hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-dark-elevated dark:hover:text-slate-100"
                         >
-                            <Wallet className="h-5 w-5 text-slate-400" />
+                            <Wallet className="h-5 w-5 text-slate-400 dark:text-slate-500" />
                             <span>Kantong & Saldo</span>
                         </button>
                         <button
                             type="button"
                             onClick={() => setIsCategoryModalOpen(true)}
-                            className="flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-600 transition-all hover:bg-slate-100 hover:text-slate-900"
+                            className="flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-600 transition-all hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-dark-elevated dark:hover:text-slate-100"
                         >
-                            <Tag className="h-5 w-5 text-slate-400" />
+                            <Tag className="h-5 w-5 text-slate-400 dark:text-slate-500" />
                             <span>Kategori</span>
                         </button>
                         <Link
@@ -350,32 +389,46 @@ export default function AppLayout({
                             prefetch
                             className={`flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-all ${
                                 isActive(budgetsIndex.url())
-                                    ? 'border-l-4 border-brand-600 bg-brand-50 font-semibold text-brand-700'
-                                    : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                                    ? 'border-l-4 border-brand-600 bg-brand-50 font-semibold text-brand-700 dark:border-brand-400 dark:bg-brand-500/15 dark:text-brand-300'
+                                    : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-dark-elevated dark:hover:text-slate-100'
                             }`}
                         >
                             <PieChart
                                 className={`h-5 w-5 ${
                                     isActive(budgetsIndex.url())
-                                        ? 'text-brand-600'
-                                        : 'text-slate-400'
+                                        ? 'text-brand-600 dark:text-brand-400'
+                                        : 'text-slate-400 dark:text-slate-500'
                                 }`}
                             />
                             <span>Anggaran</span>
                         </Link>
+
+                        <div className="mt-3 space-y-2 rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-dark-border dark:bg-dark-bg/70">
+                            <div className="flex items-center justify-between gap-2 px-0.5">
+                                <span className="flex items-center gap-2 text-xs font-semibold text-slate-600 dark:text-slate-300">
+                                    {isDark ? (
+                                        <Moon className="h-3.5 w-3.5 text-brand-400" />
+                                    ) : (
+                                        <Sun className="h-3.5 w-3.5 text-amber-500" />
+                                    )}
+                                    <span>Tema Tampilan</span>
+                                </span>
+                            </div>
+                            <ThemeToggle fullWidth />
+                        </div>
                     </div>
                 </nav>
 
-                <div className="mt-auto space-y-2 border-t border-slate-200 pt-4">
-                    <div className="flex items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 p-2.5">
+                <div className="mt-auto space-y-2 border-t border-slate-200 pt-4 dark:border-dark-border">
+                    <div className="flex items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 p-2.5 dark:border-dark-border dark:bg-dark-elevated">
                         <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-600 text-xs font-bold text-white">
                             {userInitial}
                         </div>
                         <div className="min-w-0 flex-1">
-                            <p className="truncate text-xs font-semibold text-slate-800">
+                            <p className="truncate text-xs font-semibold text-slate-800 dark:text-slate-100">
                                 {auth?.user?.name || 'User'}
                             </p>
-                            <p className="truncate text-[11px] text-slate-500">
+                            <p className="truncate text-[11px] text-slate-500 dark:text-slate-400">
                                 {auth?.user?.email}
                             </p>
                         </div>
@@ -387,7 +440,7 @@ export default function AppLayout({
                                     ? 'Tampilkan saldo'
                                     : 'Sembunyikan saldo'
                             }
-                            className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-200/70 hover:text-slate-700"
+                            className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-200/70 hover:text-slate-700 dark:text-slate-400 dark:hover:bg-dark-hover dark:hover:text-slate-100"
                         >
                             {isHidden ? (
                                 <EyeOff className="h-4 w-4" />
@@ -400,7 +453,7 @@ export default function AppLayout({
                     <button
                         type="button"
                         onClick={() => setIsLogoutConfirmOpen(true)}
-                        className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-xs font-semibold text-rose-600 transition-colors hover:bg-rose-50 hover:text-rose-700"
+                        className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-xs font-semibold text-rose-600 transition-colors hover:bg-rose-50 hover:text-rose-700 dark:text-rose-400 dark:hover:bg-rose-500/10 dark:hover:text-rose-300"
                     >
                         <LogOut className="h-4 w-4" />
                         <span>Keluar Akun</span>
@@ -409,13 +462,13 @@ export default function AppLayout({
             </aside>
 
             {/* Mobile Top Header */}
-            <header className="sticky top-0 z-40 flex items-center justify-between border-b border-slate-200/80 bg-white/95 px-4 py-3 backdrop-blur-md md:hidden">
+            <header className="sticky top-0 z-40 flex items-center justify-between border-b border-slate-200/80 bg-white/95 px-4 py-3 backdrop-blur-md md:hidden dark:border-dark-border dark:bg-dark-card/95">
                 <div className="flex min-w-0 items-center gap-2.5">
                     <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-brand-600 text-white shadow-sm">
                         <Sparkles className="h-4 w-4 text-white" />
                     </div>
                     <div className="min-w-0">
-                        <span className="block truncate text-sm font-bold tracking-tight text-slate-900">
+                        <span className="block truncate text-sm font-bold tracking-tight text-slate-900 dark:text-slate-100">
                             {title}
                         </span>
                     </div>
@@ -430,7 +483,7 @@ export default function AppLayout({
                                 ? 'Tampilkan nominal'
                                 : 'Sembunyikan nominal'
                         }
-                        className="rounded-xl p-2 text-slate-500 transition-all hover:bg-slate-100 hover:text-slate-800 active:scale-95"
+                        className="rounded-xl p-2 text-slate-500 transition-all hover:bg-slate-100 hover:text-slate-800 active:scale-95 dark:text-slate-400 dark:hover:bg-dark-elevated dark:hover:text-slate-100"
                     >
                         {isHidden ? (
                             <EyeOff className="h-4 w-4" />
@@ -442,7 +495,7 @@ export default function AppLayout({
                         type="button"
                         onClick={() => setIsMenuOpen(true)}
                         aria-label="Menu & Profil"
-                        className="flex h-8 w-8 items-center justify-center rounded-xl border border-brand-200 bg-brand-50 text-xs font-bold text-brand-700 transition-all active:scale-95"
+                        className="flex h-8 w-8 items-center justify-center rounded-xl border border-brand-200 bg-brand-50 text-xs font-bold text-brand-700 transition-all active:scale-95 dark:border-brand-500/40 dark:bg-brand-500/15 dark:text-brand-300"
                     >
                         {userInitial}
                     </button>
@@ -459,13 +512,13 @@ export default function AppLayout({
                 type="button"
                 onClick={() => setIsQuickAddOpen(true)}
                 aria-label="Catat Transaksi"
-                className="fixed right-4 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-40 flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-600 text-white shadow-lg ring-4 shadow-brand-600/35 ring-white/80 transition-all hover:bg-brand-700 active:scale-90 md:hidden"
+                className="fixed right-4 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-40 flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-600 text-white shadow-lg ring-4 shadow-brand-600/35 ring-white/80 transition-all hover:bg-brand-700 active:scale-90 md:hidden dark:shadow-black/50 dark:ring-dark-bg/85"
             >
                 <Plus className="h-7 w-7 stroke-[2.5]" />
             </button>
 
             {/* Mobile Bottom Navigation Bar (5 Concise Tabs) */}
-            <nav className="pb-safe fixed right-0 bottom-0 left-0 z-40 border-t border-slate-200 bg-white/95 px-1.5 pt-1.5 shadow-[0_-4px_20px_-8px_rgba(15,23,42,0.12)] backdrop-blur-md md:hidden">
+            <nav className="pb-safe fixed right-0 bottom-0 left-0 z-40 border-t border-slate-200 bg-white/95 px-1.5 pt-1.5 shadow-[0_-4px_20px_-8px_rgba(15,23,42,0.12)] backdrop-blur-md md:hidden dark:border-dark-border dark:bg-dark-card/95 dark:shadow-[0_-4px_24px_-8px_rgba(0,0,0,0.55)]">
                 <div className="mx-auto grid max-w-md grid-cols-5 items-center">
                     {coreNavItems.map((item) => {
                         const active = isActive(item.href);
@@ -482,8 +535,8 @@ export default function AppLayout({
                                 }}
                                 className={`flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 transition-colors ${
                                     active
-                                        ? 'text-brand-600'
-                                        : 'text-slate-400 hover:text-slate-600'
+                                        ? 'text-brand-600 dark:text-brand-400'
+                                        : 'text-slate-400 hover:text-slate-600 dark:text-slate-500 dark:hover:text-slate-300'
                                 }`}
                             >
                                 <Icon className="h-5 w-5" />

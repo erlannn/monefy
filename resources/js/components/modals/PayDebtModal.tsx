@@ -92,22 +92,24 @@ export function PayDebtModal({
         >
             {debt && (
                 <form onSubmit={handleSubmit} className="space-y-4 p-5 sm:p-6">
-                    <div className="space-y-1.5 rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs">
-                        <div className="flex justify-between text-slate-500">
+                    <div className="space-y-1.5 rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs dark:border-dark-border dark:bg-dark-elevated/60">
+                        <div className="flex justify-between text-slate-500 dark:text-slate-400">
                             <span>Total Pinjaman:</span>
-                            <span className="font-semibold text-slate-800 tabular-nums">
+                            <span className="font-semibold text-slate-800 tabular-nums dark:text-slate-200">
                                 {formatRupiah(debt.amount)}
                             </span>
                         </div>
-                        <div className="flex justify-between text-slate-500">
+                        <div className="flex justify-between text-slate-500 dark:text-slate-400">
                             <span>Sudah Terbayar:</span>
-                            <span className="font-semibold text-slate-800 tabular-nums">
+                            <span className="font-semibold text-slate-800 tabular-nums dark:text-slate-200">
                                 {formatRupiah(debt.paid_amount)}
                             </span>
                         </div>
                         <div
-                            className={`flex justify-between border-t border-slate-200 pt-1.5 font-bold ${
-                                isDebt ? 'text-rose-700' : 'text-brand-700'
+                            className={`flex justify-between border-t border-slate-200 pt-1.5 font-bold dark:border-dark-border ${
+                                isDebt
+                                    ? 'text-rose-700 dark:text-rose-400'
+                                    : 'text-brand-700 dark:text-brand-400'
                             }`}
                         >
                             <span>Sisa Tagihan:</span>
@@ -128,8 +130,8 @@ export function PayDebtModal({
 
                     {accounts.length > 0 && (
                         <div>
-                            <label className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-slate-700">
-                                <Wallet className="h-3.5 w-3.5 text-slate-500" />
+                            <label className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-slate-700 dark:text-slate-300">
+                                <Wallet className="h-3.5 w-3.5 text-slate-500 dark:text-slate-400" />
                                 <span>
                                     {isDebt
                                         ? 'Bayar dari Kantong Saldo (Opsional)'
@@ -141,7 +143,7 @@ export function PayDebtModal({
                                 onChange={(e) =>
                                     setData('account_id', e.target.value)
                                 }
-                                className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-xs text-slate-900 focus:border-brand-600 focus:outline-none sm:text-sm"
+                                className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-xs text-slate-900 focus:border-brand-600 focus:outline-none sm:text-sm dark:border-dark-border-strong dark:bg-dark-elevated dark:text-slate-100 dark:focus:border-brand-500"
                             >
                                 <option value="">
                                     Jangan ubah saldo dompet (Catat status saja)
@@ -153,7 +155,7 @@ export function PayDebtModal({
                                     </option>
                                 ))}
                             </select>
-                            <p className="mt-1 text-[11px] text-slate-500">
+                            <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
                                 {isDebt
                                     ? 'Jika dipilih, saldo kantong berkurang dan tercatat di riwayat transaksi.'
                                     : 'Jika dipilih, saldo kantong bertambah dan tercatat di riwayat transaksi.'}

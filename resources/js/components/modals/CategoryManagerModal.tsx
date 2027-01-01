@@ -104,14 +104,14 @@ export function CategoryManagerModal({
             >
                 {!showForm ? (
                     <div className="space-y-4 p-5 sm:p-6">
-                        <div className="grid grid-cols-2 gap-1 rounded-xl border border-slate-200 bg-slate-100 p-1">
+                        <div className="grid grid-cols-2 gap-1 rounded-xl border border-slate-200 bg-slate-100 p-1 dark:border-dark-border dark:bg-dark-elevated">
                             <button
                                 type="button"
                                 onClick={() => setTab('expense')}
                                 className={`rounded-lg py-2 text-xs font-bold transition-all ${
                                     tab === 'expense'
-                                        ? 'bg-white text-rose-700 shadow-sm'
-                                        : 'text-slate-600'
+                                        ? 'bg-white text-rose-700 shadow-sm dark:bg-dark-card dark:text-rose-400'
+                                        : 'text-slate-600 dark:text-slate-400 dark:hover:text-slate-200'
                                 }`}
                             >
                                 Pengeluaran
@@ -121,8 +121,8 @@ export function CategoryManagerModal({
                                 onClick={() => setTab('income')}
                                 className={`rounded-lg py-2 text-xs font-bold transition-all ${
                                     tab === 'income'
-                                        ? 'bg-white text-emerald-700 shadow-sm'
-                                        : 'text-slate-600'
+                                        ? 'bg-white text-emerald-700 shadow-sm dark:bg-dark-card dark:text-emerald-400'
+                                        : 'text-slate-600 dark:text-slate-400 dark:hover:text-slate-200'
                                 }`}
                             >
                                 Pemasukan
@@ -133,7 +133,7 @@ export function CategoryManagerModal({
                             {filtered.map((cat) => (
                                 <div
                                     key={cat.id}
-                                    className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3"
+                                    className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-dark-border dark:bg-dark-elevated/60"
                                 >
                                     <div className="flex min-w-0 items-center gap-3">
                                         <div
@@ -148,7 +148,7 @@ export function CategoryManagerModal({
                                                 size={17}
                                             />
                                         </div>
-                                        <span className="truncate text-sm font-semibold text-slate-800">
+                                        <span className="truncate text-sm font-semibold text-slate-800 dark:text-slate-100">
                                             {cat.name}
                                         </span>
                                     </div>
@@ -157,7 +157,7 @@ export function CategoryManagerModal({
                                             type="button"
                                             onClick={() => setDeleteTarget(cat)}
                                             aria-label={`Hapus kategori ${cat.name}`}
-                                            className="rounded-lg p-2 text-slate-400 transition-colors hover:bg-rose-50 hover:text-rose-600"
+                                            className="rounded-lg p-2 text-slate-400 transition-colors hover:bg-rose-50 hover:text-rose-600 dark:text-slate-500 dark:hover:bg-rose-500/15 dark:hover:text-rose-400"
                                         >
                                             <Trash2 className="h-4 w-4" />
                                         </button>
@@ -186,14 +186,14 @@ export function CategoryManagerModal({
                         <button
                             type="button"
                             onClick={() => setShowForm(false)}
-                            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900"
+                            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100"
                         >
                             <ArrowLeft className="h-3.5 w-3.5" />
                             <span>Kembali ke daftar kategori</span>
                         </button>
 
                         <div>
-                            <label className="mb-1.5 block text-xs font-semibold text-slate-700">
+                            <label className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
                                 Nama Kategori
                             </label>
                             <input
@@ -204,17 +204,17 @@ export function CategoryManagerModal({
                                 onChange={(e) =>
                                     setData('name', e.target.value)
                                 }
-                                className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-brand-600 focus:outline-none"
+                                className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-brand-600 focus:outline-none dark:border-dark-border-strong dark:bg-dark-elevated dark:text-slate-100 dark:placeholder-slate-500 dark:focus:border-brand-500"
                             />
                             {errors.name && (
-                                <p className="mt-1 text-xs text-rose-600">
+                                <p className="mt-1 text-xs text-rose-600 dark:text-rose-400">
                                     {errors.name}
                                 </p>
                             )}
                         </div>
 
                         <div>
-                            <label className="mb-1.5 block text-xs font-semibold text-slate-700">
+                            <label className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
                                 Ikon
                             </label>
                             <div className="flex flex-wrap gap-2">
@@ -225,8 +225,8 @@ export function CategoryManagerModal({
                                         onClick={() => setData('icon', ic)}
                                         className={`rounded-xl border p-2.5 transition-all ${
                                             data.icon === ic
-                                                ? 'border-brand-600 bg-brand-50 text-brand-700'
-                                                : 'border-slate-200 bg-white text-slate-600'
+                                                ? 'border-brand-600 bg-brand-50 text-brand-700 dark:border-brand-500 dark:bg-brand-500/15 dark:text-brand-300'
+                                                : 'border-slate-200 bg-white text-slate-600 dark:border-dark-border dark:bg-dark-elevated dark:text-slate-300 dark:hover:bg-dark-hover'
                                         }`}
                                     >
                                         <IconHelper name={ic} size={18} />
@@ -236,7 +236,7 @@ export function CategoryManagerModal({
                         </div>
 
                         <div>
-                            <label className="mb-1.5 block text-xs font-semibold text-slate-700">
+                            <label className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
                                 Warna
                             </label>
                             <div className="flex gap-2">
@@ -247,7 +247,7 @@ export function CategoryManagerModal({
                                         onClick={() => setData('color', c)}
                                         className={`flex h-7 w-7 items-center justify-center rounded-full transition-transform ${
                                             data.color === c
-                                                ? 'scale-110 ring-2 ring-slate-400 ring-offset-2'
+                                                ? 'scale-110 ring-2 ring-slate-400 ring-offset-2 dark:ring-offset-dark-card'
                                                 : ''
                                         }`}
                                         style={{ backgroundColor: c }}

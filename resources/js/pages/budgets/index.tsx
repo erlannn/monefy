@@ -142,10 +142,10 @@ export default function BudgetsIndex({
 
             <div className="mb-4 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
                 <div>
-                    <h1 className="text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">
+                    <h1 className="text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl dark:text-slate-100">
                         Pembagian Anggaran
                     </h1>
-                    <p className="mt-0.5 text-xs text-slate-500">
+                    <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
                         Bagi pos dana per kebutuhan (misal: 1 Jt Motor, 3 Jt Hal
                         Lain)
                     </p>
@@ -161,7 +161,7 @@ export default function BudgetsIndex({
                                 }),
                             )
                         }
-                        className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-900 focus:border-brand-600 focus:outline-none"
+                        className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-900 focus:border-brand-600 focus:outline-none dark:border-dark-border-strong dark:bg-dark-card dark:text-slate-100 dark:focus:border-brand-500"
                     />
                     <button
                         type="button"
@@ -175,16 +175,16 @@ export default function BudgetsIndex({
             </div>
 
             {/* Wallet Allocation Hint Banner */}
-            <div className="mb-4 flex items-center justify-between gap-3 rounded-2xl border border-brand-200 bg-brand-50/70 p-3.5 text-xs">
+            <div className="mb-4 flex items-center justify-between gap-3 rounded-2xl border border-brand-200 bg-brand-50/70 p-3.5 text-xs dark:border-brand-500/30 dark:bg-brand-500/10">
                 <div className="flex min-w-0 items-center gap-2.5">
                     <div className="shrink-0 rounded-xl bg-brand-600 p-2 text-white">
                         <Wallet className="h-4 w-4" />
                     </div>
                     <div className="min-w-0">
-                        <span className="block font-bold text-brand-950">
+                        <span className="block font-bold text-brand-950 dark:text-brand-200">
                             Saldo Dompet vs Alokasi Bulan Ini
                         </span>
-                        <span className="block truncate text-brand-800/80">
+                        <span className="block truncate text-brand-800/80 dark:text-brand-300/80">
                             Total Saldo{' '}
                             {maskAmount(
                                 formatCompactRupiah(totalWalletBalance),
@@ -199,31 +199,31 @@ export default function BudgetsIndex({
             </div>
 
             <GlassCard
-                className="mb-5 border-brand-200 bg-white p-4 sm:p-6"
+                className="mb-5 border-brand-200 p-4 sm:p-6 dark:border-brand-500/30"
                 hover={false}
             >
                 <div className="mb-3 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-6">
                     <div>
-                        <span className="block text-[11px] font-bold text-slate-500 uppercase">
+                        <span className="block text-[11px] font-bold text-slate-500 uppercase dark:text-slate-400">
                             Total Dialokasikan
                         </span>
-                        <div className="mt-0.5 text-lg font-black text-slate-900 tabular-nums sm:text-2xl">
+                        <div className="mt-0.5 text-lg font-black text-slate-900 tabular-nums sm:text-2xl dark:text-slate-100">
                             {maskAmount(formatRupiah(totalBudget))}
                         </div>
                     </div>
                     <div>
-                        <span className="block text-[11px] font-bold text-slate-500 uppercase">
+                        <span className="block text-[11px] font-bold text-slate-500 uppercase dark:text-slate-400">
                             Sudah Terpakai
                         </span>
-                        <div className="mt-0.5 text-lg font-black text-rose-600 tabular-nums sm:text-2xl">
+                        <div className="mt-0.5 text-lg font-black text-rose-600 tabular-nums sm:text-2xl dark:text-rose-400">
                             {maskAmount(formatRupiah(totalSpent))}
                         </div>
                     </div>
-                    <div className="col-span-2 border-t border-slate-100 pt-2 sm:col-span-1 sm:border-t-0 sm:pt-0">
-                        <span className="block text-[11px] font-bold text-slate-500 uppercase">
+                    <div className="col-span-2 border-t border-slate-100 pt-2 sm:col-span-1 sm:border-t-0 sm:pt-0 dark:border-dark-border">
+                        <span className="block text-[11px] font-bold text-slate-500 uppercase dark:text-slate-400">
                             Sisa Kuota
                         </span>
-                        <div className="mt-0.5 text-base font-black text-emerald-600 tabular-nums sm:text-2xl">
+                        <div className="mt-0.5 text-base font-black text-emerald-600 tabular-nums sm:text-2xl dark:text-emerald-400">
                             {maskAmount(
                                 formatRupiah(
                                     Math.max(0, totalBudget - totalSpent),
@@ -233,32 +233,32 @@ export default function BudgetsIndex({
                     </div>
                 </div>
 
-                <div className="space-y-1.5 border-t border-slate-100 pt-3">
+                <div className="space-y-1.5 border-t border-slate-100 pt-3 dark:border-dark-border">
                     <div className="flex justify-between text-xs font-bold">
-                        <span className="text-slate-700">
+                        <span className="text-slate-700 dark:text-slate-300">
                             Persentase Terpakai
                         </span>
                         <span
                             className={
                                 overallPercentage >= 100
-                                    ? 'text-rose-600 tabular-nums'
-                                    : 'text-brand-600 tabular-nums'
+                                    ? 'text-rose-600 tabular-nums dark:text-rose-400'
+                                    : 'text-brand-600 tabular-nums dark:text-brand-400'
                             }
                         >
                             {overallPercentage}%
                         </span>
                     </div>
-                    <div className="h-2.5 w-full overflow-hidden rounded-full bg-slate-100">
+                    <div className="h-2.5 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-dark-elevated">
                         <div
                             style={{
                                 width: `${Math.min(100, overallPercentage)}%`,
                             }}
                             className={`h-full rounded-full ${
                                 overallPercentage >= 100
-                                    ? 'bg-rose-600'
+                                    ? 'bg-rose-600 dark:bg-rose-500'
                                     : overallPercentage >= 80
                                       ? 'bg-amber-500'
-                                      : 'bg-brand-600'
+                                      : 'bg-brand-600 dark:bg-brand-500'
                             }`}
                         />
                     </div>
@@ -267,14 +267,14 @@ export default function BudgetsIndex({
 
             {budgets.length === 0 ? (
                 <GlassCard
-                    className="space-y-2 bg-white py-12 text-center text-slate-500"
+                    className="space-y-2 py-12 text-center text-slate-500 dark:text-slate-400"
                     hover={false}
                 >
-                    <PieChart className="mx-auto h-10 w-10 text-slate-300" />
-                    <p className="text-sm font-bold text-slate-700">
+                    <PieChart className="mx-auto h-10 w-10 text-slate-300 dark:text-slate-600" />
+                    <p className="text-sm font-bold text-slate-700 dark:text-slate-200">
                         Belum ada pembagian anggaran bulan ini.
                     </p>
-                    <p className="mx-auto max-w-sm text-xs text-slate-500">
+                    <p className="mx-auto max-w-sm text-xs text-slate-500 dark:text-slate-400">
                         Contoh: Pasang pos &ldquo;Servis &amp; Motor&rdquo; Rp
                         1.000.000 dan pos kebutuhan lain Rp 3.000.000 untuk
                         memantau pengeluaran.
@@ -289,7 +289,7 @@ export default function BudgetsIndex({
                         return (
                             <GlassCard
                                 key={b.id}
-                                className="flex flex-col justify-between bg-white p-4 sm:p-5"
+                                className="flex flex-col justify-between p-4 sm:p-5"
                                 hover={false}
                             >
                                 <div>
@@ -310,10 +310,10 @@ export default function BudgetsIndex({
                                                 />
                                             </div>
                                             <div className="min-w-0">
-                                                <h3 className="truncate text-sm font-bold text-slate-900">
+                                                <h3 className="truncate text-sm font-bold text-slate-900 dark:text-slate-100">
                                                     {b.category?.name}
                                                 </h3>
-                                                <span className="text-[11px] text-slate-500 tabular-nums">
+                                                <span className="text-[11px] text-slate-500 tabular-nums dark:text-slate-400">
                                                     Alokasi:{' '}
                                                     {maskAmount(
                                                         formatRupiah(
@@ -328,10 +328,10 @@ export default function BudgetsIndex({
                                             <span
                                                 className={`mr-1 rounded-md px-2 py-0.5 text-xs font-bold tabular-nums ${
                                                     isOver
-                                                        ? 'bg-rose-50 text-rose-700'
+                                                        ? 'bg-rose-50 text-rose-700 dark:bg-rose-500/15 dark:text-rose-400'
                                                         : isWarning
-                                                          ? 'bg-amber-50 text-amber-700'
-                                                          : 'bg-emerald-50 text-emerald-700'
+                                                          ? 'bg-amber-50 text-amber-700 dark:bg-amber-500/15 dark:text-amber-400'
+                                                          : 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-400'
                                                 }`}
                                             >
                                                 {b.percentage}%
@@ -342,7 +342,7 @@ export default function BudgetsIndex({
                                                     openEditBudget(b)
                                                 }
                                                 aria-label="Edit anggaran"
-                                                className="rounded-lg p-1.5 text-slate-400 hover:bg-brand-50 hover:text-brand-600"
+                                                className="rounded-lg p-1.5 text-slate-400 hover:bg-brand-50 hover:text-brand-600 dark:text-slate-500 dark:hover:bg-brand-500/15 dark:hover:text-brand-400"
                                             >
                                                 <Pencil className="h-4 w-4" />
                                             </button>
@@ -352,40 +352,40 @@ export default function BudgetsIndex({
                                                     setDeleteTarget(b)
                                                 }
                                                 aria-label="Hapus anggaran"
-                                                className="rounded-lg p-1.5 text-slate-400 hover:bg-rose-50 hover:text-rose-600"
+                                                className="rounded-lg p-1.5 text-slate-400 hover:bg-rose-50 hover:text-rose-600 dark:text-slate-500 dark:hover:bg-rose-500/15 dark:hover:text-rose-400"
                                             >
                                                 <Trash2 className="h-4 w-4" />
                                             </button>
                                         </div>
                                     </div>
 
-                                    <div className="my-3 h-2 w-full overflow-hidden rounded-full bg-slate-100">
+                                    <div className="my-3 h-2 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-dark-elevated">
                                         <div
                                             style={{
                                                 width: `${Math.min(100, b.percentage)}%`,
                                             }}
                                             className={`h-full rounded-full ${
                                                 isOver
-                                                    ? 'bg-rose-600'
+                                                    ? 'bg-rose-600 dark:bg-rose-500'
                                                     : isWarning
                                                       ? 'bg-amber-500'
-                                                      : 'bg-emerald-600'
+                                                      : 'bg-emerald-600 dark:bg-emerald-500'
                                             }`}
                                         />
                                     </div>
                                 </div>
 
-                                <div className="flex items-center justify-between border-t border-slate-100 pt-3 text-xs tabular-nums">
+                                <div className="flex items-center justify-between border-t border-slate-100 pt-3 text-xs tabular-nums dark:border-dark-border">
                                     <div>
-                                        <span className="block text-slate-400">
+                                        <span className="block text-slate-400 dark:text-slate-500">
                                             Terpakai
                                         </span>
-                                        <span className="font-bold text-slate-800">
+                                        <span className="font-bold text-slate-800 dark:text-slate-100">
                                             {maskAmount(formatRupiah(b.spent))}
                                         </span>
                                     </div>
                                     <div className="text-right">
-                                        <span className="block text-slate-400">
+                                        <span className="block text-slate-400 dark:text-slate-500">
                                             {isOver
                                                 ? 'Melebihi Batas'
                                                 : 'Sisa Alokasi'}
@@ -393,8 +393,8 @@ export default function BudgetsIndex({
                                         <span
                                             className={`font-black ${
                                                 isOver
-                                                    ? 'text-rose-600'
-                                                    : 'text-emerald-600'
+                                                    ? 'text-rose-600 dark:text-rose-400'
+                                                    : 'text-emerald-600 dark:text-emerald-400'
                                             }`}
                                         >
                                             {maskAmount(
@@ -426,7 +426,7 @@ export default function BudgetsIndex({
                     <form onSubmit={handleSaveBudget} className="space-y-4">
                         <div>
                             <div className="mb-1.5 flex items-center justify-between">
-                                <label className="text-xs font-semibold text-slate-700">
+                                <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
                                     Pos / Kategori Pengeluaran
                                 </label>
                                 <button
@@ -436,7 +436,7 @@ export default function BudgetsIndex({
                                             !isQuickCategoryOpen,
                                         )
                                     }
-                                    className="inline-flex items-center gap-1 text-[11px] font-bold text-brand-600 hover:text-brand-700"
+                                    className="inline-flex items-center gap-1 text-[11px] font-bold text-brand-600 hover:text-brand-700 dark:text-brand-400 dark:hover:text-brand-300"
                                 >
                                     <Tag className="h-3 w-3" />
                                     <span>
@@ -451,7 +451,7 @@ export default function BudgetsIndex({
                                 onChange={(e) =>
                                     setData('category_id', e.target.value)
                                 }
-                                className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-brand-600 focus:outline-none"
+                                className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-brand-600 focus:outline-none dark:border-dark-border-strong dark:bg-dark-elevated dark:text-slate-100 dark:focus:border-brand-500"
                             >
                                 {categories.map((c) => (
                                     <option key={c.id} value={c.id}>
@@ -460,7 +460,7 @@ export default function BudgetsIndex({
                                 ))}
                             </select>
                             {errors.category_id && (
-                                <p className="mt-1 text-xs text-rose-600">
+                                <p className="mt-1 text-xs text-rose-600 dark:text-rose-400">
                                     {errors.category_id}
                                 </p>
                             )}
@@ -509,9 +509,9 @@ export default function BudgetsIndex({
                     {isQuickCategoryOpen && (
                         <form
                             onSubmit={handleCreateQuickCategory}
-                            className="space-y-3 rounded-2xl border border-slate-200 bg-slate-50 p-3.5"
+                            className="space-y-3 rounded-2xl border border-slate-200 bg-slate-50 p-3.5 dark:border-dark-border dark:bg-dark-elevated/60"
                         >
-                            <p className="text-xs font-bold text-slate-800">
+                            <p className="text-xs font-bold text-slate-800 dark:text-slate-100">
                                 Tambah Kategori Baru (misal: Servis Motor /
                                 Kebutuhan Lain)
                             </p>
@@ -524,18 +524,18 @@ export default function BudgetsIndex({
                                     onChange={(e) =>
                                         setCatData('name', e.target.value)
                                     }
-                                    className="flex-1 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 focus:border-brand-600 focus:outline-none"
+                                    className="flex-1 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 placeholder-slate-400 focus:border-brand-600 focus:outline-none dark:border-dark-border-strong dark:bg-dark-card dark:text-slate-100 dark:placeholder-slate-500 dark:focus:border-brand-500"
                                 />
                                 <button
                                     type="submit"
                                     disabled={catProcessing}
-                                    className="shrink-0 rounded-xl bg-slate-900 px-3.5 py-2 text-xs font-bold text-white"
+                                    className="shrink-0 rounded-xl bg-slate-900 px-3.5 py-2 text-xs font-bold text-white dark:bg-brand-600 dark:hover:bg-brand-700"
                                 >
                                     {catProcessing ? '...' : 'Tambah'}
                                 </button>
                             </div>
                             {catErrors.name && (
-                                <p className="text-xs text-rose-600">
+                                <p className="text-xs text-rose-600 dark:text-rose-400">
                                     {catErrors.name}
                                 </p>
                             )}
